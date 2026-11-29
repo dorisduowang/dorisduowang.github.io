@@ -3,86 +3,89 @@ cv:
   email: dorisduowang@uchicago.edu
   phone: "+1 (773) 457-7102"
   location: Chicago, IL
-  summary: >-
-    I study strategic interaction under incomplete information. My current public goods experiment examines how announced enforcement changes cooperation before any punishment occurs. A matched-team study holds private evidence fixed and changes the group. My operations work holds firm roles fixed and changes agent capability. The broader agenda is institutional design for settings in which AI agents act for people or firms.
+  website: https://dorisduowang.github.io
 
   sections:
     Education:
-      - institution: University of Chicago
+      - institution: The University of Chicago
         location: Chicago, IL
         studyType: M.A. in Computational Social Science, Economics Specialization
-        startDate: 2025-09-01
-        endDate: 2027-06-01
+        startDate: "2025-09-01"
+        endDate: "2027-06-01"
         highlights:
-          - "Expected June 2027"
-          - "Selected coursework: Introduction to Empirical Analysis II (A), Large-Scale Computing for the Social Sciences (Advanced, A), Social Interactions and Inequality (Ph.D.-level, A), Analysis in Rⁿ I, and Topics in Information Economics (Ph.D.-level)"
+          - "Expected Jun 2027"
+          - "Ph.D.-level coursework: Social Interactions and Inequality (A), with Information Economics and Queueing Models in progress."
+          - "Selected coursework: Empirical Analysis II (A), Large-Scale Computing (A), Real Analysis I."
       - institution: King's College London
         location: London, UK
-        studyType: "B.Sc. in Political Economy, Grade 2:1"
-        startDate: 2022-09-01
-        endDate: 2025-07-01
+        studyType: "B.Sc., Political Economy (Grade: 2:1)"
+        startDate: "2022-09-01"
+        endDate: "2025-07-01"
         highlights:
-          - "Selected coursework: Quantitative Methods (Top 1%), Game Theory (Top 1%), International Trade (Top 3%), Experimental Economics (Top 5%), Mathematics for Economists, Econometrics, and Advanced Macroeconomics"
+          - "Selected coursework: Quantitative Methods (Top 1%), Game Theory (Top 1%), International Trade (Top 3%), Experimental Economics (Top 5%), Mathematics for Economists, Econometrics, Advanced Macroeconomics."
 
     Experience:
-      - name: University of Chicago Booth School of Business
-        position: Research Collaborator, Agentic Supply Chain Laboratory
+      - name: "Research Collaborator with Prof. Ozan Candogan<br>Agentic Supply Chain Laboratory, University of Chicago Booth School of Business"
+        position: AI Agents in Supply Chains
         location: Chicago, IL
-        startDate: 2026-10-01
+        startDate: "2026-10-01"
         endDate: Present
-        summary: Do unequal AI capabilities shift bargaining power in multi-tier supply chains?
+        url: https://github.com/ssslin-hub/ASCL
+        summary: Can clearer ordering instructions improve supply chain performance without changing the tools agents can use?
         highlights:
-          - "Developed an identification control that holds role instructions fixed across a 4-tier economy, isolating capability effects from differences in prompt wording."
-          - "Translated each firm's permitted observations and operating constraints into an executable policy that adapts to its network position without exposing hidden state."
-          - "Contributed 5 commits and regression tests. The profile passed 152 tests in 6 continuous integration checks across 3 Python environments."
-      - name: Columbia Business School, Decision, Risk, and Operations
-        position: Research Assistant
+          - "Designed a pilot that varied instructions to consult an inventory ordering tool, keeping tool access and profit objectives fixed. Guided supply chains had **57.6% and 53.3% lower total holding and unfilled order costs** on 2 simulated demand sequences."
+          - "Implemented ordering and pricing policies and evaluated revised instructions using reconstructed inventory and delivery records. **Lower supply chain costs sometimes coincided with higher factory losses**, alongside higher holding costs and replenishment orders placed too late to arrive within the simulation."
+      - name: "Research Assistant to Prof. David Holtz<br>Decision, Risk, and Operations, Columbia Business School"
+        position: AI Teams and Private Information
         location: New York, NY
-        startDate: 2026-06-01
-        endDate: 2026-09-01
-        summary: Does team membership change how AI agents aggregate the same private information?
+        startDate: "2026-06-01"
+        endDate: "2026-09-01"
+        summary: AI teams can reach different decisions from the same evidence when their members change.
         highlights:
-          - "Designed 20 matched deliberations with 5 AI agents. Each of 5 private signal environments was replayed across 4 rosters while the task and signal allocation remained fixed."
-          - "Preserved every private report and public message before converting each run into 24 measures of deliberation and choice. Reproduced 9 comparable measures for 70 human groups."
-          - "Final city choices differed across rosters in 4 of 5 matched signal environments. The pattern shows why team composition belongs inside the mechanism."
-      - name: University of Chicago Booth School of Business
-        position: Research Assistant
+          - "Built AI teams from human survey profiles and gave each member different facts about candidate cities. **Changing team members changed the selected city in 4 of 5 pilot settings**, with private evidence held fixed."
+          - "Reconstructed 9 measures of **information sharing and voting** from 70 human group discussions to examine how private facts entered team decisions. Extended the comparison to AI teams with similar or diverse profiles, using random teams as a baseline."
+      - name: "Research Assistant to Prof. Ayelet Fishbach<br>University of Chicago Booth School of Business"
+        position: Review Preferences and Judgment Accuracy
         location: Chicago, IL
-        startDate: 2026-06-01
+        startDate: "2026-06-01"
         endDate: Present
-        summary: Are negative reviews more precise and more useful for identifying quality than positive reviews?
+        summary: The reviews people prefer can differ from the reviews that best reveal video quality.
         highlights:
-          - "Reconstructed 3 preregistered experiments with 977 participants from the preregistration materials and raw data."
-          - "Reproduced 20 reported results through independent R and Python pipelines and added a text analysis of 468 reviews."
-          - "Negative reviews produced 3.10 correct quality judgments out of 5 compared with 2.85 for positive reviews, even though 66% of 294 participants chose positive reviews."
-      - name: King's College London
-        position: Undergraduate Researcher, B.Sc. Dissertation
+          - "Reanalyzed 3 completed experiments on **written video reviews**, covering 977 participants. Reestimated comparisons in R/Python to account for repeated judgments by the same participant and documented inconsistencies in the reported statistics."
+          - "In the choice experiment, **66% preferred positive reviews**, yet readers in another study identified the better video more accurately from negative reviews. They averaged 3.10 correct choices out of 5 after negative reviews, compared with 2.85 after positive reviews."
+      - name: "Undergraduate Researcher, B.Sc. Dissertation<br>King's College London"
+        position: Group Stability and Cooperation
         location: London, UK
-        startDate: 2024-09-01
-        endDate: 2025-05-01
-        summary: Does group stability sustain cooperation more reliably than peer punishment or institutional enforcement?
+        startDate: "2024-09-01"
+        endDate: "2025-05-01"
+        summary: Is keeping the same group together more closely linked to cooperation than punishing low contributions?
         highlights:
-          - "Harmonized an online study with a controlled public goods experiment into 12,059 comparable observations."
-          - "Estimated pooled OLS and interaction models, then tested the result through 4 alternative specifications with HC3 and bootstrap inference."
-          - "Group stability was associated with 29.25 percentage points more cooperation. Institutional enforcement was moderately positive, while peer punishment had no standalone association."
+          - "Pooled **12,059 observations** from 2 experiments in which participants contributed to a shared fund. Used Stata to relate contributions to group stability and punishment by peers or a central authority."
+          - "In the adjusted pooled regressions, **group stability was more strongly associated with contributions than either punishment measure**. The same ranking held after rescaling contributions and limiting extreme values, with uncertainty estimated by resampling."
 
     Working Papers:
-      - bullet: "**Language Monitoring and Automated Enforcement in Public Goods Games.** Designed a randomized comparison across 60 blocks and 180 fresh openings. Adding a language-triggered enforcement channel reduced first-3-round group earnings by 16.45% relative to a recording-only monitor, before punishment was available. The comparison identifies the effect of the announced arrangement. The roles of own-message control and an additional enforcement route remain to be separated."
-      - bullet: "**News Metadata and Market Volatility Around FOMC Meetings.** Built distributed TF-IDF processing for more than 2 million GDELT metadata records around an 88-meeting calendar. The writing sample uses 33 meetings, 5 strictly later returns, HC3 OLS, and 20,000 permutations across 7 archived dates."
+      - label: Language Monitoring and Cooperation
+        details: '<a href="https://github.com/dorisduowang/pgg-feasibility">Code</a><br><em>Can giving a language monitor punishment authority improve cooperation?</em>'
+      - bullet: "Built a game where 4 AI agents choose between keeping tokens and contributing to a shared fund, then compared punishment rules. A randomized comparison of rounds 1 to 3 found **16.45% lower group earnings before any penalties** when the chat monitor had punishment authority than when it did not."
+      - bullet: "Designed a test with 2 sets of earlier messages visible to players, varying which set the monitor used to score later chat. **Messages generated when chat could affect next-round punishment reduced later punishment**, lowering expected contributions and group earnings relative to messages generated without that control."
+      - bullet: "Derived a punishment rule in a separate model with privately known contribution costs and payoff-maximizing contributions. **Punishment increases group earnings only when at least 3 of 4 players have low costs**. Rewording a truthful cost report benefits a low-cost player if it raises the punishment probability, or a high-cost player if it lowers that probability."
+      - label: News Metadata and Market Volatility
+        details: '<a href="https://github.com/dorisduowang/fomc-media-alignment/tree/analysis/temporal-validation">Code</a><br><em>Is stock market volatility higher when news before a Federal Reserve meeting matches the topics in its later minutes?</em><br><em>With Yuzhao (Jerry) Jin</em>'
+      - bullet: "Built a **Spark pipeline for more than 2,000,000 GDELT news records** to compare news topic labels before meetings with later Federal Reserve minutes. Linked the text measure to separate S&P 500 return windows before and after 33 meeting announcements."
+      - bullet: "Compared regression specifications on the same meetings and return windows. The positive raw association was not statistically distinguishable from 0 after controlling for prior volatility and VIX, a measure of expected market volatility."
 
     Teaching:
-      - name: University of Chicago
+      - name: The University of Chicago
         position: "Teaching Assistant, ECON 17100: Introduction to International Trade"
         location: Chicago, IL
-        startDate: 2026-01-01
-        endDate: 2026-03-01
+        startDate: "2026-01-01"
+        endDate: "2026-03-01"
         highlights:
-          - "Led weekly 50-minute sections on Ricardian and factor-endowment trade models."
-          - "Provided weekly office hours and Ed Discussion support."
-          - "Drafted solution sets and grading rubrics with the instructor to standardize notation and evaluation."
+          - "Led weekly discussions lasting 50 minutes, using Ricardian and factor endowment models to work through international trade problems. Supported students through office hours and additional explanations on Ed Discussion."
+          - "Prepared solution sets and grading rubrics with the instructor."
 
     Conference Presentations:
-      - bullet: "**Adaptive Punishment through Language Signals in Repeated Interaction.** Elevator pitch, Interdisciplinary Social Sciences Academic Conference, June 2026."
+      - bullet: "**Adaptive Punishment through Language Signals in Repeated Interaction.** Elevator pitch, Interdisciplinary Social Sciences Academic Conference, Jun 2026."
       - bullet: "**When Should Scientific AI Agents Be Interrupted? Language Surprisal as a Real-Time Signal for Selective Oversight.** Poster, SciFM26 Conference, May 2026."
 
     Awards:
@@ -95,36 +98,25 @@ cv:
       - title: M.A. Director's Scholarship
         date: 2025
         awarder: University of Chicago, 2025 to 2027
-      - title: University of Chicago Student Award
+      - title: University of Chicago Student Award (Summer Funding)
         date: 2026
-        awarder: Summer research funding
+        awarder: University of Chicago
 
-    Academic Interests:
-      - name: Experimental economics
-        keywords: ["Which enforcement rules improve group earnings once punishment is costly?"]
-      - name: Game theory and information economics
-        keywords: ["How does private information change strategic behavior when each actor responds to the others?"]
-      - name: Economics of AI
-        keywords: ["Why do agents facing the same payoff rule choose different strategies?"]
-      - name: Market and mechanism design
-        keywords: ["Can a rule use communication without becoming easy to game?"]
-      - name: Operations and supply chains
-        keywords: ["When firms use agents of unequal capability, who captures surplus and where does coordination fail?"]
+    Research Interests:
+      - bullet: "Experimental and Computational Microeconomics, Information Economics and Strategic Interaction, Economics of AI, Market Design and Operations Research."
 
     Skills:
-      - name: Programming and data
-        keywords: ["Python", "R", "Stata", "SQL", "natural language processing", "text analysis", "LLM and autonomous-agent simulation"]
-      - name: Empirical methods
+      - name: Programming
+        keywords: ["Python (pandas, NumPy, statsmodels, scikit-learn, PyTorch)", "R (tidyverse)", "Stata", "SQL"]
+      - name: Methods
         keywords:
           [
-            "randomized experiments",
-            "mechanism simulation",
-            "causal inference",
-            "panel data",
-            "time series",
-            "clustered inference",
-            "bootstrap inference",
-            "permutation inference",
+            "Randomized experiments",
+            "OLS and multilevel models",
+            "panel data and time series",
+            "text analysis",
+            "LLM agent simulation",
+            "bootstrap and permutation inference",
           ]
 
     Languages:
@@ -138,3 +130,11 @@ cv:
         fluency: Intermediate
       - language: Korean
         fluency: Basic
+
+    References:
+      - name: David Holtz
+        reference: "Columbia Business School, [david.holtz@columbia.edu](mailto:david.holtz@columbia.edu)"
+      - name: Ayelet Fishbach
+        reference: "University of Chicago Booth School of Business, [ayelet.fishbach@chicagobooth.edu](mailto:ayelet.fishbach@chicagobooth.edu)"
+      - name: Joseph Hardwick
+        reference: "University of Chicago, Department of Economics, [hardwick@uchicago.edu](mailto:hardwick@uchicago.edu)"
