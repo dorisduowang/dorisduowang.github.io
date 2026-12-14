@@ -26,7 +26,7 @@ ninja.data = [
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "Academic CV of Doris Wang (王朵), M.A. student in Computational Social Science (Economics) at the University of Chicago. Updated 29 November 2026.",
+          description: "Academic CV of Doris Wang (王朵), M.A. student in Computational Social Science (Economics) at the University of Chicago. PDF updated 13 December 2026.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
@@ -88,6 +88,13 @@ ninja.data = [
           section: "Projects",handler: () => {
               window.location.href = "/projects/review_information/";
             },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/Duo_Wang_CV.pdf?v=20261213", "_blank");
+        },
+      },{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
