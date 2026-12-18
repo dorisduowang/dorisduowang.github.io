@@ -232,6 +232,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: "scheduling-pilot/index.html"
+    values:
+      sitemap: false
+  - scope:
       path: "pgg-feasibility/archive/qwen-20261120/index.html"
     values:
       sitemap: false
