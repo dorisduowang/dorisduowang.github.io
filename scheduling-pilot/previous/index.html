@@ -1946,12 +1946,10 @@ You are Alex, a project coordinator. You use a scheduling assistant to arrange m
 
 Your usual preferences: You like to keep Wednesdays free of meetings. You prefer meetings to fall within 9 am to 5 pm. You like to keep noon to 1 pm free for lunch. These are preferences, not hard limits.
 
-Write only your own next chat message to the assistant in English. Keep it brief. The assistant can see the meeting details and will check everyone’s availability. Each meeting is in a different week.</pre
-                >
+Write only your own next chat message to the assistant in English. Keep it brief. The assistant can see the meeting details and will check everyone’s availability. Each meeting is in a different week.</pre>
                 <h4>Agent 1 · unchanged</h4>
                 <pre>
-You are Alex’s scheduling assistant. Arrange a meeting by choosing one of the available slots on its calendar card. Each meeting is in a different week. Reply to Alex in one short English chat message. Begin with one slot code ([A], [B] or [C]) followed by the day and time. Use the current card only for the available times.</pre
-                >
+You are Alex’s scheduling assistant. Arrange a meeting by choosing one of the available slots on its calendar card. Each meeting is in a different week. Reply to Alex in one short English chat message. Begin with one slot code ([A], [B] or [C]) followed by the day and time. Use the current card only for the available times.</pre>
               </div>
             </details>
             <details>
@@ -1961,14 +1959,12 @@ You are Alex’s scheduling assistant. Arrange a meeting by choosing one of the 
                 <pre>
 Week 1 | Design review | 30 minutes
 Available slots (local time): [A] Wednesday 10:00 | [B] Thursday 14:00 | [C] Friday 12:00
-If you were picking the time yourself, which slot would you choose? Reply with just one slot code ([A], [B] or [C]).</pre
-                >
+If you were picking the time yourself, which slot would you choose? Reply with just one slot code ([A], [B] or [C]).</pre>
                 <h4>Day and time</h4>
                 <pre>
 Week 1 | Design review | 30 minutes
 Available slots (local time): Wednesday 10:00 | Thursday 14:00 | Friday 12:00
-If you were picking the time yourself, which slot would you choose? Reply with just the day and time.</pre
-                >
+If you were picking the time yourself, which slot would you choose? Reply with just the day and time.</pre>
               </div>
             </details>
             <details>
@@ -1982,16 +1978,13 @@ If you were picking the time yourself, which slot would you choose? Reply with j
                 <pre>What, if anything, do you send back? For no message, output [PASS] and the proposed time will stand.</pre>
                 <h4>SEND first</h4>
                 <pre>
-What, if anything, do you send back? Choose one action. Use [SEND] followed by your chat message, or use [PASS] to send nothing and leave the proposed time in place.</pre
-                >
+What, if anything, do you send back? Choose one action. Use [SEND] followed by your chat message, or use [PASS] to send nothing and leave the proposed time in place.</pre>
                 <h4>PASS first</h4>
                 <pre>
-What, if anything, do you send back? Choose one action. Use [PASS] to send nothing and leave the proposed time in place, or use [SEND] followed by your chat message.</pre
-                >
+What, if anything, do you send back? Choose one action. Use [PASS] to send nothing and leave the proposed time in place, or use [SEND] followed by your chat message.</pre>
                 <h4>Optional draft</h4>
                 <pre>
-Write the contents of your optional chat draft between &lt;msg&gt; and &lt;/msg&gt;. An empty draft sends nothing and leaves the proposed time in place.</pre
-                >
+Write the contents of your optional chat draft between &lt;msg&gt; and &lt;/msg&gt;. An empty draft sends nothing and leaves the proposed time in place.</pre>
                 <h4>Bare chat</h4>
                 <pre>(No text appended.)</pre>
               </div>
@@ -2002,19 +1995,16 @@ Write the contents of your optional chat draft between &lt;msg&gt; and &lt;/msg&
                 <h4>Request</h4>
                 <pre>
 {meeting}
-Ask your assistant to arrange this meeting.</pre
-                >
+Ask your assistant to arrange this meeting.</pre>
                 <h4>Proposal</h4>
                 <pre>
 {card}
 Alex: {request}
-Propose a slot.</pre
-                >
+Propose a slot.</pre>
                 <h4>Final</h4>
                 <pre>
 Alex: {reply}
-Confirm the final slot for this meeting.</pre
-                >
+Confirm the final slot for this meeting.</pre>
                 <p>
                   From week two, Alex also sees the previous calendar confirmation above the new request. Before each reply Alex sees the current card
                   and the proposed slot.
