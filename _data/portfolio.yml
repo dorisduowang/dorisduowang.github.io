@@ -1,157 +1,89 @@
-- title: FOMC Media Alignment
-  field: Financial economics
-  topic: markets
+- title: News and volatility around Fed meetings
   figure: fomc
-  description: This project with Yuzhao (Jerry) Jin asks whether news metadata around a Fed meeting contains information about later market volatility. The chart shows an earlier 33-meeting analysis. The latest branch extends the event calendar and separates exploratory timing from holdout validation.
-  url: https://github.com/dorisduowang/fomc-media-alignment/tree/analysis/temporal-validation
-  link: View the latest project
-  baseline_source: https://github.com/dorisduowang/fomc-media-alignment/blob/e15061c6b4b37308295d836f40da722e0752bd6b/results/tables/leadlag_profile.csv
-  lags:
-    - day: "−3"
-      label: 3 days before the meeting
-      r: 0.5317738982122637
-      explanation: News similarity to the minutes had the second strongest association with later volatility among the 7 days shown.
-    - day: "−2"
-      label: 2 days before the meeting
-      r: 0.5649391361568665
-      primary: true
-      explanation: The association peaked at 0.56, compared with 0.39 on the meeting day.
-    - day: "−1"
-      label: 1 day before the meeting
-      r: 0.3898334150280286
-      explanation: News similarity to the minutes and later volatility moved together less strongly than at day −2.
-    - day: "0"
-      label: Meeting day
-      r: 0.39231167375372344
-      explanation: On the meeting day, news that more closely resembled the later minutes was associated with higher volatility afterward.
-    - day: "+1"
-      label: 1 day after the meeting
-      r: 0.44074209894652233
-      explanation: This was the strongest association among the 3 days after the meeting.
-    - day: "+2"
-      label: 2 days after the meeting
-      r: 0.2228976855872419
-      explanation: This was the weakest association among the 7 days shown.
-    - day: "+3"
-      label: 3 days after the meeting
-      r: 0.32394957181615747
-      explanation: The association with volatility was stronger than at day +2 and weaker than at day +1.
-- title: Agentic Supply Chains
-  field: Operations and bargaining
-  topic: operations
-  group: core
-  figure: supply-chain
-  caption: Study design · Hold firm roles fixed and vary agent capability.
-  fact: 4 tiers
-  fact_label: connected market roles
-  description: I test whether unequal AI capabilities shift bargaining power across a multi-tier supply chain when every firm keeps the same role and information boundary.
-  url: /projects/agentic_supply_chains/
-  link: Read the study design
-  details:
-    question: When firms use agents of unequal capability, who captures the surplus and where does coordination fail?
-    data: The experiment records decisions across a 4-tier economy while preserving each firm's permitted observations and operating constraints.
-    methods: I hold role instructions fixed, vary agent capability, and compare prices, quantities, agreement, and surplus across network positions.
-- title: Which Reviews Identify Quality?
-  field: Information and behavioral economics
+  role: Joint research with Yuzhao (Jerry) Jin
+  description: Does the link between pre-meeting news and stock market volatility hold up when we exclude returns from before the meeting?
+  url: /projects/fomc_communication/
+  link: Read the analysis
+  code: https://github.com/dorisduowang/fomc-media-alignment
+- title: Team Composition and Information Aggregation
+  figure: twins
+  role: Research Assistant to Prof. David Holtz · Columbia Business School
+  url: /projects/information_aggregation/
+  protocol: https://github.com/dorisduowang/group_ai_lab/blob/feature/no-facilitator-agent-study/docs/TWIN2K_GRAIL_PROTOCOL.md
+- title: Review Preferences and Judgment Accuracy
   topic: information
   group: core
   figure: reviews
-  caption: Study design · Separate what readers prefer from what helps them identify quality.
-  fact: 977
-  fact_label: participants across 3 experiments
-  description: I study whether the reviews people prefer are also the reviews that contain the most useful evidence about product quality.
+  role: Research Assistant to Prof. Ayelet Fishbach · Chicago Booth
+  description: Do people prefer the reviews that best help them judge quality?
+  contribution: I found that the accuracy test treated two scores from each reader as independent. I paired the scores by reader and checked whether the conclusion held.
+  finding: Readers identified the better video more often with negative reviews (3.10 versus 2.85 correct choices out of five). In a separate study, 66% chose positive reviews.
   url: /projects/review_information/
-  link: Read the research summary
+  link: Review studies
   details:
-    question: Are negative reviews more precise and more useful for identifying quality than positive reviews?
-    data: Three preregistered experiments include 977 participants and 468 review texts.
-    methods: I reconstructed the reported analyses, compared independent R and Python pipelines, and measured linguistic evidence in each review.
-- title: Auditing Text-Based Reward Signals
-  field: AI and science
-  topic: ai
-  group: earlier
-  figure: chorus
-  caption: Study design · Papers, researchers, and concepts feed a ranking.
-  fact: "443"
-  fact_label: publications audited
-  description: I examined how alternative reward signals change which papers an AI research system surfaces.
-  url: /projects/chorus_audit/
-  link: Read the project
+    data: Three preregistered studies covered 977 participants. The accuracy study had 449 readers and the preference study had 294.
+    methods: I rebuilt the samples in Python and audited 19 reported results in R without the authors’ scripts. I also rescored 468 reviews and ran one additional paired test.
+- title: Calculation Tools and Supply Chain Performance
+  topic: operations
+  group: core
+  figure: supply-chain
+  role: Research Collaborator with Prof. Ozan Candogan · Chicago Booth
+  description: Do AI suppliers and retailers earn more together when both can use calculation tools?
+  contribution: I matched 60 pairs of sessions by contract type and trading schedule and checked the profits on all 7,920 offers.
+  finding: With tools, the share of maximum joint profit fell from 97.9% to 95.9%. When I decomposed the shortfall, missed trades accounted for 97% of the difference.
+  url: /projects/agentic_supply_chains/
+  link: Contract experiments
   details:
-    question: Can rewards for surprising language help an AI system surface high-impact scientific papers?
-    data: The course audit covered 443 publications, with links to researcher profiles and scientific concepts.
-    methods: I built a directed hypergraph and simulated three researcher personas, then compared ranking stability and the recovery of high-impact papers across reward rules.
-- title: Cooperation in Large-Scale Repeated Games
-  field: Experimental economics
+    data: DeepSeek V4.1 Flash played both roles. Both sides had access to tools in one session of each pair. Neither had access in the other.
+    methods: I separated lost profit from rejected offers and from accepted deals earning less than the maximum. Both parties could adjust their decisions, so this comparison measures joint performance.
+- title: Group Stability, Punishment, and Cooperation
   topic: cooperation
   group: core
   figure: cooperation
-  caption: Study design · Track fixed and regrouped players across rounds.
-  fact: "12,059"
-  fact_label: harmonized observations
-  description: My King's College London dissertation asks when peer punishment can sustain cooperation as groups change over time.
+  role: B.Sc. dissertation · King’s College London
+  description: How do stable partnerships and penalties relate to contributions in public goods games?
+  contribution: I converted contributions to a share of each player’s endowment so I could compare decisions in online and laboratory games.
+  finding: Adjusted contributions were 29 percentage points higher with fixed partners and 1.5 points higher with institutional penalties. The estimate for peer punishment was close to zero.
   url: /projects/kcl_dissertation/
-  link: Read the dissertation summary
+  link: Dissertation findings
   details:
-    question: How do group stability, peer punishment, and institutional enforcement shape contributions in repeated public goods games?
-    data: The pooled dataset contains 12,059 observations drawn from Ikariam game records and a controlled public goods experiment.
-    methods: I harmonized the two datasets and used pooled regressions with interaction terms and cluster-robust standard errors to compare grouping and enforcement conditions.
-- title: Facilitator-Free Digital Twins
-  field: Group decision-making
-  topic: cooperation
-  figure: twins
-  caption: Study design · Matched digital twins deliberate and make a group choice.
-  fact: GRAIL
-  fact_label: public study protocol
-  description: I use matched deliberations to isolate whether team membership changes how AI agents aggregate the same private information.
-  url: https://github.com/dorisduowang/group_ai_lab/blob/feature/no-facilitator-agent-study/docs/TWIN2K_GRAIL_PROTOCOL.md
-  link: Read the protocol
+    data: I combined 12,059 observations from online game records and a laboratory experiment.
+    methods: I estimated pooled regressions in Stata with controls for group size and round and checked whether extreme values drove the results.
+- title: Auditing Text-Based Reward Signals
+  group: earlier
+  figure: chorus
+  description: I found three cases in which rewarding surprising language ranked scientific papers differently from a measure of their impact.
+  url: /projects/chorus_audit/
+  link: Read the project
   details:
-    question: How does team composition shape what digital twins share and decide in groups without a facilitator?
-    data: The completed comparison contains 20 deliberations. Each of 5 private signal environments is replayed across 4 rosters while the task and signal allocation remain fixed.
-    methods: I preserve every private report and public message, then compare which facts enter discussion, how participation is distributed, and which city the group chooses.
+    question: Can a reward for surprising language help an AI system identify high-impact papers?
+    data: The course project covered 443 papers linked to researcher profiles and scientific concepts.
+    methods: I built a directed hypergraph and simulated three researcher profiles to compare how alternative rewards changed the rankings.
 - title: Gold Forecasting with ARIMA and LSTM
-  field: Financial econometrics
-  topic: markets
   group: earlier
   figure: gold
-  caption: Study design · Compare ARIMA and LSTM forecasts on held-out returns.
-  fact: 2000–2020
-  fact_label: daily gold price data
-  description: I compare whether classical and neural models can forecast gold returns on data they have not seen.
+  description: I tested a time series model and a neural network on the same gold return series. Neither produced reliable forecasts in this exercise.
   url: https://doi.org/10.54691/bcpbm.v38i.4123
   link: Read the paper
   details:
-    question: How well do ARIMA and LSTM forecast gold returns on unseen data?
-    data: Daily US-dollar gold prices from Yahoo Finance from January 2000 through April 2020, with May 1, 2020 held out for forecasting.
-    methods: I fitted ARIMA and LSTM under competing specifications and compared forecast errors using mean absolute error and root mean squared error.
-- title: Gender Pay and Structural Inequality
-  field: Applied microeconomics
-  topic: inequality
+    question: Did LSTM forecast daily gold returns more accurately than ARIMA?
+    data: I used daily gold prices from January 2000 through April 2020 to forecast returns in May 2020.
+    methods: I compared the forecasts using mean absolute error and root mean squared error across model settings.
+- title: Measuring the UK Gender Pay Gap
   group: earlier
   figure: inequality
-  caption: Study design · Estimate and diagnose wage models with census microdata.
-  fact: OLS
-  fact_label: wage regression
-  description: An analysis of UK gender pay disparities using census microdata, regression and model diagnostics.
-  url: /cv/
-  link: See research experience
+  description: I compared wage gaps across workers and studied how eight UK employers reported differences in hourly and bonus pay over three years.
   details:
-    question: How does the estimated UK gender pay gap change after accounting for education and job tenure?
-    data: An analytical sample of UK census microdata with wages and worker characteristics.
-    methods: I compared the unadjusted pay gap with estimates from multivariable wage regressions and checked for multicollinearity and unequal error variance.
-- title: LLM Washing Machine
-  field: Mechanistic interpretability
-  topic: ai
+    question: How do worker characteristics and the choice of pay measure affect comparisons?
+    data: I used worker microdata for the wage regressions. In a separate analysis, I assembled 24 employer-year observations from public UK pay disclosures for 2018–2020.
+    methods: I adjusted wages for education, tenure and occupation. In the employer panel, the estimated mean hourly pay gap was about one percentage point lower in 2019 and 2020 than in 2018. The small sample limits generalization.
+- title: How GPT-2 Represents Compound Nouns
   group: earlier
   figure: llm
-  caption: Study design · Compare “washing machine” with “machine” alone.
-  fact: Sparse features
-  fact_label: representation analysis
-  description: How do language models represent a compound concept such as “washing machine”? I compare it with its head word using similarity and sparse-feature analyses.
+  description: Across 21 compounds, GPT-2 Small represented phrases much like their head nouns. Yet 56% of active features on average appeared only in the phrase context.
   url: https://github.com/dorisduowang/llm-washing-machine-claude/blob/main/REPORT.md
   link: Read the analysis
   details:
-    question: Does GPT-2 encode compound concepts like “washing machine” through dedicated features, through their component words, or through both?
-    data: Twenty-one hand-curated compounds ranging from transparent phrases to idioms, with matched prompts for their component words.
-    methods: I compared GPT-2 Small activations using cosine similarity, measured sparse autoencoder feature overlap, and examined next-token probabilities.
+    question: Does GPT-2 Small represent “washing machine” using the same features as “washing” and “machine” alone?
+    data: I compared 21 hand-selected compounds with their component words in matched prompts.
+    methods: I measured cosine similarity between model activations and used a sparse autoencoder to identify which features appeared only in the compound context.

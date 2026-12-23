@@ -1,0 +1,80 @@
+{% assign rows = site.data.fomc_windows %}
+{% assign selected = rows | where: 'news_day', '-2' | first %}
+<figure class="market-figure" data-market-chart data-mode="bars">
+  <p class="eyebrow">33 meetings · Mar 2015–Mar 2019</p>
+  <h3>Which returns count?</h3>
+  <div class="market-legend">
+    <span class="rolling-key">Original rolling window</span>
+    <span class="post-key">Five returns after the meeting</span>
+  </div>
+  <div class="market-plot-heading">
+    <span class="market-axis-label">Pearson correlation (r)</span>
+    <div class="market-modes" role="group" aria-label="Chart style" hidden>
+      <button type="button" data-style="bars" aria-pressed="true">Bars</button>
+      <button type="button" data-style="lines" aria-pressed="false">Lines</button>
+    </div>
+  </div>
+  <div class="market-plot">
+    <div class="market-ticks" aria-hidden="true"><span>0.6</span><span>0.3</span><span>0</span></div>
+    <div class="market-gridlines" aria-hidden="true">
+      <svg class="market-lines" viewBox="0 0 14 0.6" preserveAspectRatio="none" aria-hidden="true">
+        {% for row in rows %}
+          {% unless forloop.first %}
+            {% assign x = forloop.index0 | times: 2 %}
+            <line class="rolling-line" x1="{{ x | minus: 1 }}" x2="{{ x | plus: 1 }}" y1="{{ 0.6 | minus: previous.rolling_r }}" y2="{{ 0.6 | minus: row.rolling_r }}" />
+            <line class="post-line" x1="{{ x | minus: 1 }}" x2="{{ x | plus: 1 }}" y1="{{ 0.6 | minus: previous.post_only_r }}" y2="{{ 0.6 | minus: row.post_only_r }}" />
+          {% endunless %}
+          {% assign previous = row %}
+        {% endfor %}
+      </svg>
+    </div>
+    <ol class="market-bars" role="list" aria-label="News dates relative to the meeting">
+      {% for row in rows %}
+        {% assign day = row.news_day | plus: 0 %}
+        {% assign original = row.rolling_r | round: 2 %}
+        {% assign corrected = row.post_only_r | round: 2 %}
+        {% assign offset = day | abs %}
+        {% capture label %}{% if day == 0 %}Meeting day{% else %}{{ offset }} day{% if offset != 1 %}s{% endif %} {% if day < 0 %}before{% else %}after{% endif %} the meeting{% endif %}{% endcapture %}
+        <li
+          class="market-bar"
+          style="--rolling: {{ row.rolling_r | divided_by: 0.6 | times: 100 }}%; --post: {{ row.post_only_r | divided_by: 0.6 | times: 100 }}%"
+        >
+          <button
+            class="market-select"
+            type="button"
+            aria-label="{{ label }}, original {{ original }}, post-meeting {{ corrected }}"
+            aria-pressed="{% if day == -2 %}true{% else %}false{% endif %}"
+            aria-controls="fomc-reading"
+            data-offset="{{ day }}"
+            data-market-day="{{ label }}"
+            data-rolling="{{ row.rolling_r }}"
+            data-post="{{ row.post_only_r }}"
+            disabled
+          >
+            <span class="market-mark rolling-mark" aria-hidden="true"></span>
+            <span class="market-mark post-mark" aria-hidden="true"></span>
+            <span class="market-day">
+              {%- if day > 0 %}+{% endif -%}
+              {{- day | replace: '-', '−' -}}
+            </span>
+            <span class="market-value rolling-value">{{ original }}</span>
+            <strong class="market-value post-value">{{ corrected }}</strong>
+          </button>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <p class="market-day-label">News date in calendar days relative to the meeting</p>
+  <div class="market-detail" id="fomc-reading" role="status" aria-atomic="true">
+    <div class="market-detail-heading">
+      <strong data-market-selected-day>2 days before the meeting</strong>
+      <span data-market-selected-r>r = {{ selected.rolling_r | round: 2 }} → {{ selected.post_only_r | round: 2 }}</span>
+    </div>
+    <p data-market-selected-summary>Both series peak on this date. The meeting dates and news scores are the same in both calculations.</p>
+  </div>
+  <figcaption>
+    Each point compares news similarity to the eventual minutes with annualized S&amp;P 500 volatility across the same 33 meetings. The original
+    window included pre-meeting returns. Labels match the series colors.
+    <a href="{{ '/assets/data/fomc-window-comparison.csv' | relative_url }}">Download both series (CSV)</a>.
+  </figcaption>
+</figure>

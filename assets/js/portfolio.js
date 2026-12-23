@@ -30,22 +30,42 @@ if (marketChart) {
   const label = marketChart.querySelector("[data-market-selected-day]");
   const correlation = marketChart.querySelector("[data-market-selected-r]");
   const summary = marketChart.querySelector("[data-market-selected-summary]");
-  let activeDay = days.find((day) => day.getAttribute("aria-pressed") === "true");
-
-  marketChart.addEventListener("click", (event) => {
-    const day = event.target.closest("[data-market-day]");
-    if (!day || day === activeDay) return;
-
-    activeDay?.setAttribute("aria-pressed", "false");
-    day.setAttribute("aria-pressed", "true");
-    activeDay = day;
+  const modes = marketChart.querySelector(".market-modes");
+  const buttons = [...modes.querySelectorAll("[data-style]")];
+  const peak = (key) => Math.max(...days.map((day) => Number(day.dataset[key])));
+  const showDay = (day) => {
+    days.forEach((item) => item.setAttribute("aria-pressed", String(day === item)));
+    const original = Number(day.dataset.rolling);
+    const corrected = Number(day.dataset.post);
     label.textContent = day.dataset.marketDay;
-    correlation.textContent = `r = ${day.dataset.marketR}`;
-    summary.textContent = day.dataset.marketSummary;
-  });
+    correlation.textContent = `r = ${original.toFixed(2)} → ${corrected.toFixed(2)}`;
+    const isPeak = original === peak("rolling") && corrected === peak("post");
+    const offset = Number(day.dataset.offset);
+    if (isPeak) {
+      summary.textContent = "Both series peak on this date. The meeting dates and news scores are the same in both calculations.";
+    } else if (offset > 0) {
+      summary.textContent = "This news appeared after the meeting, during the period used to measure volatility.";
+    } else if (offset === 0) {
+      summary.textContent = "Meeting-day news can include reactions to the announcement itself.";
+    } else {
+      summary.textContent = "The news predates the meeting. The minutes used to measure similarity were published later.";
+    }
+  };
 
-  days.forEach((day) => (day.disabled = false));
-  marketChart.querySelector("[data-market-hint]").hidden = false;
+  days.forEach((day) => {
+    day.disabled = false;
+    day.querySelector(".post-value").textContent = Number(day.dataset.post).toFixed(2);
+    day.querySelector(".rolling-value").textContent = Number(day.dataset.rolling).toFixed(2);
+    day.addEventListener("click", () => showDay(day));
+  });
+  showDay(days.find((day) => day.getAttribute("aria-pressed") === "true") || days[0]);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      marketChart.dataset.mode = button.dataset.style;
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    });
+  });
+  modes.hidden = false;
 }
 
 const photoDialog = document.querySelector("[data-about-photo-dialog]");

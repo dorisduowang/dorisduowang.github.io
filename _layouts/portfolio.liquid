@@ -47,7 +47,7 @@
             <nav class="research-jumps" aria-label="On this page">
               <a href="#public-goods">1. Buy information</a>
               <a href="#project-twins">2. Aggregate evidence</a>
-              <a href="#more-projects">3. Coordinate orders</a>
+              <a href="#more-projects">3. Compare decisions</a>
               <a href="#research-horizon">4. Allocate decision rights</a>
             </nav>
           </header>
@@ -148,27 +148,35 @@
           <article class="feature grail-feature" id="project-twins" aria-labelledby="grail-title">
             <div class="feature-copy">
               <p class="eyebrow">Information aggregation</p>
-              <h2 id="grail-title">Does the same evidence produce a different group decision?</h2>
+              <h2 id="grail-title">Same reports, different decisions?</h2>
+              <p class="study-role">{{ grail.role | escape }}</p>
               <p>
-                In GRAIL, I study how a team pools the information its members receive. I designed 20 matched deliberations with 5 AI agents. Each
-                agent received a fixed private report. The group then discussed the evidence and chose a city.
+                I built four teams of five Claude Haiku 4.5 agents from human survey profiles. Each member held a private report on the candidate
+                cities. Would changing the team change which city won?
               </p>
               <div class="feature-links">
-                <a class="text-link" href="{{ grail.url | escape }}">Read the public GRAIL protocol</a>
+                <a class="text-link" href="{{ grail.url | relative_url }}">Study and follow-up</a>
+                <a class="text-link" href="{{ grail.protocol | escape }}">GRAIL protocol</a>
               </div>
             </div>
-            <dl class="grail-design" aria-label="GRAIL study design">
+            <dl class="grail-design" aria-label="Evidence from the team experiment">
               <div>
-                <dt>What changes</dt>
-                <dd>Who sits on each team.</dd>
+                <dt>What I held fixed</dt>
+                <dd>
+                  I assigned the reports to seats five different ways. For each assignment, I gave the same report to the same seat across all four
+                  teams.
+                </dd>
               </div>
               <div>
-                <dt>What stays fixed</dt>
-                <dd>The report each seat receives and the information made public.</dd>
+                <dt>What the votes showed</dt>
+                <dd>All 20 final votes overturned the initial majority. Teams disagreed on the winning city in four of five assignments.</dd>
               </div>
               <div>
-                <dt>What I compare</dt>
-                <dd>The facts each team discusses, participation inside the group, and the final city.</dd>
+                <dt>Why I changed the design</dt>
+                <dd>
+                  Fifteen discussions reached the 30-message limit. I raised the cap so I could observe when members chose to stop. All 12 follow-up
+                  teams ended discussion voluntarily.
+                </dd>
               </div>
             </dl>
           </article>
@@ -178,71 +186,26 @@
           <article class="feature market-feature" id="fomc" aria-labelledby="fomc-title">
             <div class="feature-copy">
               <h2 id="fomc-title">{{ fomc.title | escape }}</h2>
+              <p class="study-role">{{ fomc.role | escape }}</p>
               <p>{{ fomc.description | escape }}</p>
-              <ol class="event-sequence" aria-label="Temporal validation study design">
-                <li><strong>2 days before</strong><span>Collect GDELT news metadata.</span></li>
-                <li><strong>Meeting day</strong><span>Anchor the event date. Use the minutes once released for the text comparison.</span></li>
-                <li><strong>Next 5 trading days</strong><span>Measure realized S&amp;P 500 volatility.</span></li>
+              <ol class="event-sequence" aria-label="How I compared the timing of news and returns">
+                <li><strong>News</strong><span>I used Spark to process 2.4 million GDELT records and measured how closely the news on each of seven dates resembled the minutes released later.</span></li>
+                <li><strong>Returns</strong><span>I found that the original window included earlier returns. I rebuilt volatility using only the first five daily returns after each meeting.</span></li>
+                <li><strong>Result</strong><span>For news two days before the meeting, the correlation fell from 0.56 to 0.37. After I controlled for prior volatility and the VIX, the association was statistically indistinguishable from zero.</span></li>
               </ol>
               <div class="feature-links">
-                <a class="solid-link" href="{{ fomc.url | escape }}">{{ fomc.link | escape }}</a>
+                <a class="solid-link" href="{{ fomc.url | relative_url }}">{{ fomc.link | escape }}</a>
+                <a class="text-link" href="{{ fomc.code | escape }}">GitHub</a>
               </div>
-              <p class="validation-note">The current branch reserves later meetings for holdout validation.</p>
             </div>
-            <figure class="market-figure" data-market-chart>
-              {% assign initial_lag = fomc.lags | where: 'primary', true | first %}
-              <p class="eyebrow">Earlier analysis · 33 meetings</p>
-              <h3>How much did the timing matter?</h3>
-              <div class="market-plot-heading">
-                <p class="market-axis-label">Pearson correlation (r)</p>
-                <p class="market-hint" data-market-hint hidden>Choose a day for details</p>
-              </div>
-              <div class="market-plot">
-                <div class="market-ticks" aria-hidden="true"><span>0.6</span><span>0.3</span><span>0</span></div>
-                <div class="market-gridlines" aria-hidden="true"></div>
-                <ol class="market-bars" role="list" aria-label="Correlation for each day relative to the meeting">
-                  {% for lag in fomc.lags %}
-                    {% assign correlation = lag.r | round: 2 %}
-                    <li class="market-bar" style="--lag-height: {{ lag.r | divided_by: 0.6 | times: 100 }}%">
-                      <button
-                        class="market-select"
-                        type="button"
-                        aria-label="{{ lag.label | escape }}, Pearson r {{ correlation }}"
-                        aria-pressed="{% if lag.primary %}true{% else %}false{% endif %}"
-                        aria-controls="fomc-reading"
-                        data-market-day="{{ lag.label | escape }}"
-                        data-market-r="{{ correlation }}"
-                        data-market-summary="{{ lag.explanation | escape }}"
-                        disabled
-                      >
-                        <span class="market-mark" aria-hidden="true"></span>
-                        <span class="market-day">{{ lag.day | escape }}</span>
-                        <strong class="market-value">{{ correlation }}</strong>
-                      </button>
-                    </li>
-                  {% endfor %}
-                </ol>
-              </div>
-              <p class="market-day-label">Days relative to the meeting</p>
-              <div class="market-detail" id="fomc-reading" role="status" aria-atomic="true">
-                <div class="market-detail-heading">
-                  <strong data-market-selected-day>{{ initial_lag.label | escape }}</strong>
-                  <span data-market-selected-r>r = {{ initial_lag.r | round: 2 }}</span>
-                </div>
-                <p data-market-selected-summary>{{ initial_lag.explanation | escape }}</p>
-              </div>
-              <figcaption>
-                For each day, the analysis correlates GDELT news similarity to the eventual minutes with post-meeting S&amp;P 500 volatility. The 33
-                meetings span March 2015 to March 2019. <a href="{{ fomc.baseline_source | escape }}">View the source data</a>.
-              </figcaption>
-            </figure>
+            {% include fomc-plot.liquid %}
           </article>
           {% endcapture %}
 
           <div class="work-heading" id="more-projects">
             <div>
-              <p class="eyebrow">The next institutional margin</p>
-              <h2>From team composition to bargaining power</h2>
+              <p class="eyebrow">Research experience</p>
+              <h2>Decisions in experiments and markets</h2>
             </div>
             <div class="filters" role="group" aria-label="Filter projects by topic" hidden>
               <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -255,44 +218,7 @@
           <div class="work-grid">
             {% assign other_projects = site.data.portfolio | where: 'group', 'core' %}
             {% for project in other_projects %}
-              <article
-                class="work-card"
-                data-core-project
-                data-topic="{{ project.topic }}"
-                aria-labelledby="project-{{ project.figure }}"
-              >
-                <div class="work-copy">
-                  <h3 id="project-{{ project.figure }}">{{ project.title | escape }}</h3>
-                  <p>{{ project.description | escape }}</p>
-                </div>
-                <details class="work-details">
-                  <summary class="work-toggle" aria-label="Study details for {{ project.title | escape }}">
-                    <span class="work-toggle-label">Question, data and method <span class="work-toggle-icon" aria-hidden="true"></span></span>
-                  </summary>
-                  <dl class="work-detail-list">
-                    <div>
-                      <dt>Research question</dt>
-                      <dd>{{ project.details.question | escape }}</dd>
-                    </div>
-                    <div>
-                      <dt>Data</dt>
-                      <dd>{{ project.details.data | escape }}</dd>
-                    </div>
-                    <div>
-                      <dt>Methods</dt>
-                      <dd>{{ project.details.methods | escape }}</dd>
-                    </div>
-                  </dl>
-                </details>
-                <div class="work-action">
-                  <a
-                    class="text-link"
-                    href="{% if project.url contains '://' %}{{ project.url }}{% else %}{{ project.url | relative_url }}{% endif %}"
-                  >
-                    {{- project.link | escape -}}
-                  </a>
-                </div>
-              </article>
+              {% include research-card.liquid study=project %}
             {% endfor %}
           </div>
 
@@ -322,39 +248,7 @@
           <div class="work-grid">
             {% assign earlier_projects = site.data.portfolio | where: 'group', 'earlier' %}
             {% for project in earlier_projects %}
-              <article class="work-card" data-topic="{{ project.topic }}" aria-labelledby="project-{{ project.figure }}">
-                <div class="work-copy">
-                  <h3 id="project-{{ project.figure }}">{{ project.title | escape }}</h3>
-                  <p>{{ project.description | escape }}</p>
-                </div>
-                <details class="work-details">
-                  <summary class="work-toggle" aria-label="Study details for {{ project.title | escape }}">
-                    <span class="work-toggle-label">Question, data and method <span class="work-toggle-icon" aria-hidden="true"></span></span>
-                  </summary>
-                  <dl class="work-detail-list">
-                    <div>
-                      <dt>Research question</dt>
-                      <dd>{{ project.details.question | escape }}</dd>
-                    </div>
-                    <div>
-                      <dt>Data</dt>
-                      <dd>{{ project.details.data | escape }}</dd>
-                    </div>
-                    <div>
-                      <dt>Methods</dt>
-                      <dd>{{ project.details.methods | escape }}</dd>
-                    </div>
-                  </dl>
-                </details>
-                <div class="work-action">
-                  <a
-                    class="text-link"
-                    href="{% if project.url contains '://' %}{{ project.url }}{% else %}{{ project.url | relative_url }}{% endif %}"
-                  >
-                    {{- project.link | escape -}}
-                  </a>
-                </div>
-              </article>
+              {% include research-card.liquid study=project %}
             {% endfor %}
           </div>
         </section>
@@ -371,7 +265,8 @@
             </p>
             <p>
               I study information economics and experimental economics, with applications to operations. My working paper asks who gains when an AI
-              agent buys information in a team. Related work examines how groups combine evidence and how firms coordinate orders.
+              agent buys information in a team. My other projects ask how groups pool private reports, which reviews help readers judge quality and
+              when suppliers and retailers reach a deal.
             </p>
             <div class="about-links">
               <a class="text-link" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>

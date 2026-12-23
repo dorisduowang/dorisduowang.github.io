@@ -1,20 +1,19 @@
 ---
 layout: page
 title: LSTM vs. ARIMA for Gold Forecasting
-description: Comparative analysis of sequence modeling architectures for financial time series
+description: Could a neural network forecast gold returns more accurately than a time series model?
 img: # TODO: assets/img/project_lstm.jpg
 importance: 5
 category: coursework
 ---
 
-## Overview
+## Forecast comparison
 
-Could LSTM forecast gold returns more accurately than ARIMA? At **MIT** in summer 2022, I compared both models on gold log returns from 2000 to 2020.
+I compared ARIMA and LSTM models using daily US-dollar gold prices from January 2000 through April 2020. I transformed prices into log returns and used the same preprocessing and evaluation dates for each model. I varied the model settings in Python and compared mean absolute error and root mean squared error.
 
-## Approach
+Neither approach reliably forecast returns in this exercise. The short evaluation period limits what the comparison can tell us about performance in other markets or years.
 
-- Implemented both models in a Python pipeline with common preprocessing and fixed splits for hyperparameter search
-- Evaluated out-of-sample accuracy using MAE and RMSE
+[Read the published paper](https://doi.org/10.54691/bcpbm.v38i.4123)
 
 ## Deliverables
 

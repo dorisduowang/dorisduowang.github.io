@@ -656,6 +656,8 @@ button {
 }
 
 .market-figure {
+  --rolling-color: #b0afbc;
+  --post-color: #8dc3ff;
   align-self: center;
   min-width: 0;
   padding: clamp(0.9rem, 2.4vw, 1.8rem);
@@ -675,7 +677,6 @@ button {
 
 .market-axis-label,
 .market-day-label,
-.market-hint,
 .market-figure figcaption {
   color: var(--muted);
   font-size: 0.84rem;
@@ -686,11 +687,75 @@ button {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.2rem 0.8rem;
-  margin: 1.1rem 0 0.9rem;
+  align-items: center;
+  margin: 0.85rem 0 1.3rem;
 }
 
-.market-hint {
-  color: var(--market-accent);
+.market-legend,
+.market-legend span,
+.market-modes:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+.market-legend {
+  gap: 0.3rem 1.1rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+  font-size: 0.84rem;
+}
+.market-legend span::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  background: var(--rolling-color);
+}
+.market-legend .post-key::before {
+  border-radius: 50%;
+  background: var(--post-color);
+}
+.market-modes button {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.24rem 0.62rem;
+  border: 1px solid #777287;
+  color: var(--ink);
+  background: transparent;
+}
+.market-modes button:first-child {
+  border-radius: 0.25rem 0 0 0.25rem;
+}
+.market-modes button:last-child {
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+.market-modes button[aria-pressed="true"] {
+  color: #22202e;
+  background: var(--market-accent);
+}
+.market-gridlines {
+  position: relative;
+}
+.market-lines {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.market-lines line {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2;
+}
+.rolling-line {
+  stroke: var(--rolling-color);
+  stroke-dasharray: 5 3;
+}
+.post-line {
+  stroke: var(--post-color);
+}
+[data-mode="lines"] .market-lines {
+  display: block;
 }
 
 .market-plot {
@@ -722,7 +787,7 @@ button {
 .market-bars {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.2rem;
+  gap: 0;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -757,23 +822,43 @@ button {
 }
 
 .market-mark {
-  width: min(70%, 2.65rem);
+  width: min(32%, 1.3rem);
   height: var(--lag-height);
-  min-width: 0.55rem;
-  min-height: 2px;
-  border-radius: 0.2rem 0.2rem 0 0;
-  background: #8d87a8;
+  border-radius: 0.16rem 0.16rem 0 0;
 }
-
-.market-select:not(:disabled):hover .market-mark {
-  background: #aaa1cf;
+.rolling-mark {
+  --lag-height: var(--rolling);
+  background: var(--rolling-color);
 }
-
-.market-select[aria-pressed="true"] .market-mark,
-.market-select[aria-pressed="true"]:hover .market-mark {
-  background: var(--market-accent);
+.post-mark {
+  --lag-height: var(--post);
+  background: var(--post-color);
 }
-
+.market-select {
+  gap: 2px;
+}
+.market-select:hover,
+.market-select[aria-pressed="true"] {
+  background: rgb(255 255 255 / 8%);
+}
+[data-mode="lines"] .market-mark {
+  position: absolute;
+  width: 0.53rem;
+  height: 0.53rem;
+  left: 50%;
+  bottom: var(--lag-height);
+  transform: translate(-50%, 50%);
+  box-shadow: 0 0 0 1px #22202e;
+  border-radius: 0;
+}
+[data-mode="lines"] .post-mark {
+  border-radius: 50%;
+}
+[data-mode="lines"] [aria-pressed="true"] .market-mark {
+  box-shadow:
+    0 0 0 2px #22202e,
+    0 0 0 3px var(--ink);
+}
 .market-value,
 .market-day {
   position: absolute;
@@ -782,10 +867,34 @@ button {
 
 .market-value {
   bottom: var(--lag-height);
-  margin-bottom: 0.16rem;
-  color: var(--ink);
+  margin-bottom: 0.24rem;
+  padding: 0 0.12rem;
+  background: #22202e;
+  color: var(--post-color);
 }
 
+.rolling-value {
+  --lag-height: var(--rolling);
+  color: var(--rolling-color);
+}
+.post-value {
+  --lag-height: var(--post);
+}
+@media (min-width: 34.001rem) {
+  [data-mode="bars"] .rolling-value {
+    transform: translateX(calc(-1px - min(1.5vw, 0.65rem)));
+  }
+  [data-mode="bars"] .post-value {
+    transform: translateX(calc(1px + min(1.5vw, 0.65rem)));
+  }
+  [data-mode="lines"] .rolling-value {
+    margin-bottom: 0.46rem;
+  }
+  [data-mode="lines"] .post-value {
+    transform: translateY(1.48rem);
+    margin-bottom: 0;
+  }
+}
 .market-day {
   top: calc(100% + 0.32rem);
   color: var(--muted);
@@ -990,6 +1099,24 @@ button {
   padding-block: 0.85rem 0.5rem;
 }
 
+.study-role {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.research-area .study-role {
+  color: var(--research-accent);
+  margin-bottom: 0.85rem;
+}
+.market-feature .study-role {
+  color: var(--market-accent);
+}
+.work-copy p + p:not(.study-role) {
+  margin-top: 0.52rem;
+}
+.work-copy strong {
+  color: var(--ink);
+}
 .work-copy h3 {
   margin-bottom: 0.4rem;
   font-size: clamp(1.55rem, 2.6vw, 2.25rem);
@@ -1353,7 +1480,7 @@ html:has(.about-photo-dialog[open]) {
 
   .market-bars {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 1.6rem;
+    grid-auto-rows: 2.55rem;
   }
 
   .market-bar {
@@ -1361,16 +1488,35 @@ html:has(.about-photo-dialog[open]) {
   }
 
   .market-select {
-    justify-content: start;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
   }
 
   .market-mark {
     width: var(--lag-height);
-    height: 65%;
+    height: 32%;
     border-radius: 0 0.2rem 0.2rem 0;
   }
 
+  .market-gridlines {
+    container-type: size;
+  }
+  [data-mode="lines"] .market-lines {
+    width: 100cqh;
+    height: 100cqw;
+    transform: rotate(90deg);
+    transform-origin: 0 0;
+    left: 100%;
+  }
+  [data-mode="lines"] .market-mark {
+    left: var(--lag-height);
+    bottom: 50%;
+  }
+  .market-value,
+  .market-day {
+    align-self: center;
+  }
   .market-day {
     top: auto;
     right: calc(100% + 0.38rem);
@@ -1378,8 +1524,16 @@ html:has(.about-photo-dialog[open]) {
 
   .market-value {
     bottom: auto;
-    left: calc(100% + 0.38rem);
+    left: calc(100% + 0.3rem);
     margin-bottom: 0;
+    font-size: 0.74rem;
+    line-height: 1.2;
+  }
+  .post-value {
+    transform: translateY(0.55rem);
+  }
+  .rolling-value {
+    transform: translateY(-0.55rem);
   }
 
   .feature-links,

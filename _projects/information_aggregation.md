@@ -1,22 +1,26 @@
 ---
 layout: page
-title: Information Aggregation in AI Agent Teams
-description: Holding private evidence fixed while changing who deliberates together
+title: Team Composition and Information Aggregation
+description: Do teams with the same evidence but different members agree on a host city?
 img:
 importance: 2
 category: research
 ---
 
-## Research question
+_Research Assistant to Prof. David Holtz · Columbia Business School · June–September 2026_
 
-Does team membership change how AI agents aggregate the same private information?
+Before discussion, all four teams favored the same city. After pooling their evidence, they chose different winners in **four of five assignments of the private reports**. I compared the votes before and after discussion to see when teams diverged.
 
-I designed 20 matched deliberations with 5 agents. Each of 5 private signal environments was replayed across 4 rosters. The task stayed fixed. So did the report assigned to every seat. Only the team changed.
+## Holding the evidence fixed
 
-## Measurement
+I adapted a host city selection task for teams of five Claude Haiku 4.5 agents. Each member saw a different private report. I used human survey responses to vary the members' profiles and kept those profiles separate from the evidence about the cities.
 
-The pipeline preserves every private report and public message before converting a run into 24 measures of deliberation and choice. I also reproduced 9 comparable measures for 70 human groups in the published condition without a facilitator.
+I assigned the reports to five seats in five different ways. For each assignment I ran all four teams with the same report at each seat. I recorded each member's vote before discussion, the conversation and the final vote. In all 20 pilot discussions, the final majority favored a different city from the initial majority. Repeating each team under the same assignment would help distinguish membership effects from variation across model responses.
 
-The final city changed across rosters in 4 of 5 matched signal environments. Team composition therefore enters the mechanism. It is not background noise.
+## Measuring when a team is ready to stop
 
-[Read the public GRAIL protocol](https://github.com/dorisduowang/group_ai_lab/blob/feature/no-facilitator-agent-study/docs/TWIN2K_GRAIL_PROTOCOL.md)
+In 15 of the 20 discussions, the simulator reached its 30-message limit. A short transcript could therefore reflect the software limit even if members still had information to share. I raised the limit and ran a second pilot with teams formed from similar, diverse or randomly grouped survey profiles. All 12 teams ended discussion voluntarily.
+
+I built a separate program to identify facts in the transcripts and reconstructed nine comparable measures for 70 human groups that also worked without a facilitator. The 12 follow-up AI teams mentioned 26.8 distinct facts per discussion on average, compared with 13.0 for the human groups. This comparison describes the two samples. It does not establish whether sharing more facts improves the decision.
+
+[Read the experimental protocol](https://github.com/dorisduowang/group_ai_lab/blob/feature/no-facilitator-agent-study/docs/TWIN2K_GRAIL_PROTOCOL.md)

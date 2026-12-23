@@ -1,0 +1,56 @@
+{% assign study = include.study %}
+<article
+  class="work-card"
+  {% if study.group == 'core' %}
+    data-core-project data-topic="{{ study.topic }}"
+  {% endif %}
+  aria-labelledby="project-{{ study.figure }}"
+>
+  <div class="work-copy">
+    <h3 id="project-{{ study.figure }}">{{ study.title | escape }}</h3>
+    {% if study.role %}
+      <p class="study-role">{{ study.role | escape }}</p>
+    {% endif %}
+    <p>
+      {% if study.contribution -%}
+        <strong>{{ study.description | escape }}</strong>
+      {%- else -%}
+        {{- study.description | escape -}}
+      {%- endif %}
+    </p>
+    {% if study.contribution %}
+      <p>{{ study.contribution | escape }}</p>
+      <p>{{ study.finding | escape }}</p>
+    {% endif %}
+  </div>
+  <details class="work-details">
+    <summary class="work-toggle">
+      <span class="work-toggle-label"
+        >Data and methods<span class="visually-hidden"> for {{ study.title | escape }}</span> <span class="work-toggle-icon" aria-hidden="true"></span
+      ></span>
+    </summary>
+    <dl class="work-detail-list">
+      {% if study.details.question %}
+        <div>
+          <dt>Research question</dt>
+          <dd>{{ study.details.question | escape }}</dd>
+        </div>
+      {% endif %}
+      <div>
+        <dt>Data</dt>
+        <dd>{{ study.details.data | escape }}</dd>
+      </div>
+      <div>
+        <dt>Methods</dt>
+        <dd>{{ study.details.methods | escape }}</dd>
+      </div>
+    </dl>
+  </details>
+  {% if study.url %}
+    <div class="work-action">
+      <a class="text-link" href="{% if study.url contains '://' %}{{ study.url | escape }}{% else %}{{ study.url | relative_url }}{% endif %}">
+        {{- study.link | escape -}}
+      </a>
+    </div>
+  {% endif %}
+</article>

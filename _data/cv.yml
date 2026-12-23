@@ -9,13 +9,14 @@ cv:
     Education:
       - institution: The University of Chicago
         location: Chicago, IL
-        studyType: M.A. in Computational Social Science, Economics Specialization
+        studyType: M.A. in Computational Social Science with a Concentration in Economics
         startDate: "2025-09-01"
         endDate: "2027-06-01"
         highlights:
           - "Expected Jun 2027"
-          - "Ph.D.-level coursework: Social Interactions and Inequality (A), with Information Economics and Queueing Models in progress."
-          - "Selected coursework: Empirical Analysis II (A), Large-Scale Computing (A), Real Analysis I."
+          - "Ph.D. courses include Topics Information Economics (A), Social Interactions and Inequality (A), and Queueing Models for Service Operations Management (A-)."
+          - "Advanced graduate courses include Introduction to Empirical Analysis II (A), Large-Scale Computing for the Social Sciences (A), and Large-Scale Data Mining for Social and Cultural Knowledge Discovery (A)."
+          - "Mathematics coursework includes Analysis in ℝⁿ I."
       - institution: King's College London
         location: London, UK
         studyType: "B.Sc., Political Economy (Grade: 2:1)"
@@ -25,43 +26,48 @@ cv:
           - "Selected coursework: Quantitative Methods (Top 1%), Game Theory (Top 1%), International Trade (Top 3%), Experimental Economics (Top 5%), Mathematics for Economists, Econometrics, Advanced Macroeconomics."
 
     Experience:
-      - name: "Research Collaborator with Prof. Ozan Candogan<br>Agentic Supply Chain Laboratory, University of Chicago Booth School of Business"
-        position: AI Agents in Supply Chains
-        location: Chicago, IL
-        startDate: "2026-10-01"
-        endDate: Present
-        url: https://github.com/ssslin-hub/ASCL
-        summary: Can clearer ordering instructions improve supply chain performance without changing the tools agents can use?
-        highlights:
-          - "Designed a pilot that varied instructions to consult an inventory ordering tool, keeping tool access and profit objectives fixed. Guided supply chains had **57.6% and 53.3% lower total holding and unfilled order costs** on 2 simulated demand sequences."
-          - "Implemented ordering and pricing policies and evaluated revised instructions using reconstructed inventory and delivery records. **Lower supply chain costs sometimes coincided with higher factory losses**, alongside higher holding costs and replenishment orders placed too late to arrive within the simulation."
       - name: "Research Assistant to Prof. David Holtz<br>Decision, Risk, and Operations, Columbia Business School"
-        position: AI Teams and Private Information
+        position: Team Composition and Information Aggregation
+        url: /projects/information_aggregation/
         location: New York, NY
         startDate: "2026-06-01"
         endDate: "2026-09-01"
-        summary: AI teams can reach different decisions from the same evidence when their members change.
+        summary: Do different teams agree on a host city when they have the same private reports?
         highlights:
-          - "Built AI teams from human survey profiles and gave each member different facts about candidate cities. **Changing team members changed the selected city in 4 of 5 pilot settings**, with private evidence held fixed."
-          - "Reconstructed 9 measures of **information sharing and voting** from 70 human group discussions to examine how private facts entered team decisions. Extended the comparison to AI teams with similar or diverse profiles, using random teams as a baseline."
+          - "I built teams of five Claude Haiku 4.5 agents from human survey profiles and held the reports at each seat fixed across four teams. Their final choices differed in **four of five report assignments**."
+          - "I found that 15 of 20 discussions reached the 30-message cap. I raised the limit to observe voluntary stopping. All 12 follow-up teams ended discussion on their own."
+          - "I built a transcript coding tool and reconstructed nine comparable measures for 70 human groups to examine which private facts entered the discussion."
       - name: "Research Assistant to Prof. Ayelet Fishbach<br>University of Chicago Booth School of Business"
         position: Review Preferences and Judgment Accuracy
+        url: /projects/review_information/
         location: Chicago, IL
         startDate: "2026-06-01"
         endDate: Present
-        summary: The reviews people prefer can differ from the reviews that best reveal video quality.
+        summary: Do readers prefer the reviews that best help them judge quality?
         highlights:
-          - "Reanalyzed 3 completed experiments on **written video reviews**, covering 977 participants. Reestimated comparisons in R/Python to account for repeated judgments by the same participant and documented inconsistencies in the reported statistics."
-          - "In the choice experiment, **66% preferred positive reviews**, yet readers in another study identified the better video more accurately from negative reviews. They averaged 3.10 correct choices out of 5 after negative reviews, compared with 2.85 after positive reviews."
+          - "I rebuilt the samples for three preregistered studies with 977 participants in Python, **audited 19 reported results** in R without the authors’ scripts and independently rescored 468 reviews."
+          - "I found that the original test treated two scores from each reader as independent. My additional **paired test on 449 readers** confirmed the accuracy advantage of negative reviews (3.10 correct judgments out of five versus 2.85). In a separate study, 194 of 294 readers chose positive reviews."
+      - name: "Research Collaborator with Prof. Ozan Candogan<br>Agentic Supply Chain Laboratory, University of Chicago Booth School of Business"
+        position: Calculation Tools and Supply Chain Performance
+        url: /projects/agentic_supply_chains/
+        location: Chicago, IL
+        startDate: "2026-10-01"
+        endDate: Present
+        summary: Do AI suppliers and retailers earn more together when both can use calculation tools?
+        highlights:
+          - "I built a solver for pricing and contracting games, implemented methods from 49 papers and matched published numerical examples in 31. I also fixed a bug that made inventory recommendations sensitive to currency units."
+          - "I ran **60 matched pairs of sessions** with DeepSeek V4.1 Flash in both roles and verified 7,920 outcomes. With tool access, rejections rose from 81 to 161 per 3,960 offers and the share of maximum joint profit fell from 97.9% to 95.9%."
+          - "In a separate set of 240 baseline sessions, I compared decisions with human benchmarks from five studies and added checks for missing rounds and incomplete trading schedules."
       - name: "Undergraduate Researcher, B.Sc. Dissertation<br>King's College London"
-        position: Group Stability and Cooperation
+        position: Group Stability, Punishment, and Cooperation
+        url: /projects/kcl_dissertation/
         location: London, UK
         startDate: "2024-09-01"
         endDate: "2025-05-01"
-        summary: Is keeping the same group together more closely linked to cooperation than punishing low contributions?
+        summary: How do stable partnerships and penalties relate to contributions in public goods games?
         highlights:
-          - "Pooled **12,059 observations** from 2 experiments in which participants contributed to a shared fund. Used Stata to relate contributions to group stability and punishment by peers or a central authority."
-          - "In the adjusted pooled regressions, **group stability was more strongly associated with contributions than either punishment measure**. The same ranking held after rescaling contributions and limiting extreme values, with uncertainty estimated by resampling."
+          - "I combined **12,059 observations** from online and laboratory games in Stata. I measured contributions as a share of each player’s endowment and estimated pooled regressions controlling for group size and round."
+          - "Adjusted contributions were **29 percentage points higher** with fixed partners and 1.5 points higher with institutional penalties. The estimate for peer punishment was statistically indistinguishable from zero."
 
     Working Papers:
       - label: Language Monitoring and Cooperation
@@ -69,10 +75,10 @@ cv:
       - bullet: "Built a game where 4 AI agents choose between keeping tokens and contributing to a shared fund, then compared punishment rules. A randomized comparison of rounds 1 to 3 found **16.45% lower group earnings before any penalties** when the chat monitor had punishment authority than when it did not."
       - bullet: "Designed a test with 2 sets of earlier messages visible to players, varying which set the monitor used to score later chat. **Messages generated when chat could affect next-round punishment reduced later punishment**, lowering expected contributions and group earnings relative to messages generated without that control."
       - bullet: "Derived a punishment rule in a separate model with privately known contribution costs and payoff-maximizing contributions. **Punishment increases group earnings only when at least 3 of 4 players have low costs**. Rewording a truthful cost report benefits a low-cost player if it raises the punishment probability, or a high-cost player if it lowers that probability."
-      - label: News Metadata and Market Volatility
-        details: '<a href="https://github.com/dorisduowang/fomc-media-alignment/tree/analysis/temporal-validation">Code</a><br><em>Is stock market volatility higher when news before a Federal Reserve meeting matches the topics in its later minutes?</em><br><em>With Yuzhao (Jerry) Jin</em>'
-      - bullet: "Built a **Spark pipeline for more than 2,000,000 GDELT news records** to compare news topic labels before meetings with later Federal Reserve minutes. Linked the text measure to separate S&P 500 return windows before and after 33 meeting announcements."
-      - bullet: "Compared regression specifications on the same meetings and return windows. The positive raw association was not statistically distinguishable from 0 after controlling for prior volatility and VIX, a measure of expected market volatility."
+      - label: News Coverage, FOMC Minutes, and Stock Market Volatility
+        details: '<a href="/projects/fomc_communication/">Study</a> · <a href="https://github.com/dorisduowang/fomc-media-alignment">Code</a><br><em>Is volatility higher when pre-meeting news resembles the minutes released later?</em><br><em>With Yuzhao (Jerry) Jin</em>'
+      - bullet: "I built a **Spark pipeline for 2.4 million GDELT records** and compared news metadata with the minutes for 33 Federal Reserve meetings. I traced pre-meeting returns in the volatility measure and rebuilt it using only the first five returns after each announcement."
+      - bullet: "For news two days before each meeting, the correlation fell **from 0.56 to 0.37**. After controlling for prior volatility and the VIX, the estimated association was statistically indistinguishable from zero."
 
     Teaching:
       - name: The University of Chicago
@@ -89,6 +95,9 @@ cv:
       - bullet: "**When Should Scientific AI Agents Be Interrupted? Language Surprisal as a Real-Time Signal for Selective Oversight.** Poster, SciFM26 Conference, May 2026."
 
     Awards:
+      - title: Winner (one of two), BFI–J.P. Morgan Data Challenge
+        date: 2026
+        awarder: "Becker Friedman Institute · $7,500 for forecasting 10-year bond yields"
       - title: Gargoyle Research Scholarship
         date: 2025
         awarder: University of Chicago, 2025 to 2027
@@ -107,11 +116,12 @@ cv:
 
     Skills:
       - name: Programming
-        keywords: ["Python (pandas, NumPy, statsmodels, scikit-learn, PyTorch)", "R (tidyverse)", "Stata", "SQL"]
+        keywords: ["Python (pandas, NumPy, statsmodels, scikit-learn, PyTorch)", "R (tidyverse)", "Stata", "SQL", "Spark"]
       - name: Methods
         keywords:
           [
             "Randomized experiments",
+            "Numerical optimization and dynamic programming",
             "OLS and multilevel models",
             "panel data and time series",
             "text analysis",

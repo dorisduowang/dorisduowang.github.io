@@ -3,7 +3,7 @@ layout: page
 title: Auditing Text-Based Reward Signals
 description: Testing whether text-based rewards track scientific value in AI-driven scientific discovery
 img: # TODO: assets/img/project_chorus.jpg
-importance: 3
+importance: 7
 category: research
 ---
 

@@ -1,25 +1,29 @@
 ---
 layout: page
-title: News Metadata and Market Volatility Around FOMC Meetings
-description: Separating exploratory timing patterns from holdout validation around Fed meetings
+title: News Coverage, FOMC Minutes, and Stock Market Volatility
+description: Does the link between news and volatility hold up when the return window starts after the meeting?
 img:
-importance: 6
+importance: 5
 category: research
-github: https://github.com/dorisduowang/fomc-media-alignment/tree/analysis/temporal-validation
+github: https://github.com/dorisduowang/fomc-media-alignment
 ---
 
-## Research question
+_Joint research with Yuzhao (Jerry) Jin_
 
-Does news metadata around a Fed meeting contain information about later market volatility?
+Across 33 Federal Open Market Committee meetings, the correlation between news similarity and stock market volatility fell **from 0.56 to 0.37** when I excluded returns from before the meeting. The articles, meeting dates and text scores stayed the same.
 
-This is joint work with Yuzhao (Jerry) Jin.
+## Constructing the comparison
 
-The project processes more than 2 million GDELT metadata records around an 88-meeting FOMC calendar. The writing sample uses 33 meetings. Volatility is reconstructed from 5 strictly later log returns so the outcome cannot leak into the news window.
+I built a Spark pipeline to process 2.4 million GDELT news records. I used TF-IDF weights and cosine similarity to compare the topics, people and organizations in news coverage with the minutes the Federal Reserve later published. Because those minutes were unavailable on the meeting date, this is a retrospective measure of how closely the news matched the discussion.
 
-## Identification
+I checked the dates behind each volatility estimate and found that averaging rolling standard deviations carried earlier returns into the outcome. I rebuilt annualized S&P 500 volatility using the first five daily log returns dated strictly after each meeting. The comparison covers March 2015 through March 2019.
 
-The analysis separates the exploratory lag from later validation. The current branch evaluates 7 archived dates with 20,000 permutations and preserves prior return dates as distinct controls.
+## How much did the choice of date matter?
 
-In the writing sample, a 1 standard deviation increase in alignment was associated with 3.92 annualized volatility percentage points before controls. After prior volatility and VIX entered the model, the estimate was negative 1.12 points with a 95% interval from negative 6.75 to 4.51.
+The strongest correlation occurred for news two calendar days before the meeting. I compared that correlation with the largest absolute correlation across seven news dates in 20,000 permutations. The resulting p-value was 0.125. Choosing the strongest date after inspecting the data makes the apparent peak less persuasive.
 
-[Open the latest analysis branch](https://github.com/dorisduowang/fomc-media-alignment/tree/analysis/temporal-validation)
+For that date, a one-standard-deviation increase in similarity was associated with 3.92 percentage points higher annualized volatility. After controlling for prior volatility and the VIX, the estimate was −1.12 points (95% confidence interval −6.75 to 4.51). The estimate is too imprecise to establish an association beyond prior market risk.
+
+The broader project calendar contains 88 meetings. The estimates above use the 33 exploratory meetings only. Later meetings are reserved for a separate validation exercise.
+
+[Compare both windows on all seven dates](/portfolio/#fomc) · [Analysis and replication files](https://github.com/dorisduowang/fomc-media-alignment/tree/main/paper)

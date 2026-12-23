@@ -9,7 +9,7 @@ display_categories: [research, coursework]
 horizontal: false
 ---
 
-I study how information and incentives affect decisions in teams and markets. In my [working paper](/projects/buying-information/), I vary what an AI buyer sees before it pays for information. In related projects, I change who evaluates the same evidence and how firms coordinate orders in a supply chain.
+I study how information and incentives affect decisions in teams and markets. In my [working paper](/projects/buying-information/), I vary what an AI buyer sees before it pays for information. In related projects, I change who evaluates the same evidence and whether calculation tools help suppliers and retailers reach agreements.
 
 [Research portfolio](/portfolio/#research) · [Earlier public goods experiments](/pgg-feasibility/research.html)
 
