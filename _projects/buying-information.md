@@ -9,7 +9,7 @@ category: research
 
 An AI agent pays for information. A program uses it to make the best decision for that agent. Does the agent know when the information is worth buying? And who else benefits when it chooses well?
 
-[**Draft PDF**](/assets/pdf/Duo-Wang-Buying-Information.pdf) · 38 pages
+[**Draft PDF**](/assets/pdf/Duo-Wang-Buying-Information.pdf) · 29 pages
 
 ## The experiment
 
