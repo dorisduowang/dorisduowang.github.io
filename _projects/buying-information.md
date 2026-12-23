@@ -9,6 +9,8 @@ category: research
 
 An AI agent pays for information. A program uses it to make the best decision for that agent. Does the agent know when the information is worth buying? And who else benefits when it chooses well?
 
+[**Draft PDF**](/assets/pdf/Duo-Wang-Buying-Information.pdf) · 38 pages
+
 ## The experiment
 
 I study these questions in a four-player public goods game. A warning can trigger penalties for all four players. One player can apply for a scarce resource that a teammate would otherwise receive. The report tells the program how losing that resource would change the teammate’s probability of triggering a warning. The buyer pays for information and a successful application. Everyone shares the consequences.
