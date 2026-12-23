@@ -26,7 +26,7 @@ ninja.data = [
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "Academic CV of Doris Wang (王朵), M.A. student in Computational Social Science (Economics) at the University of Chicago. PDF updated 13 December 2026.",
+          description: "Academic CV of Doris Wang (王朵), M.A. student in Computational Social Science (Economics) at the University of Chicago. Research experience updated 23 December 2026.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
@@ -47,9 +47,9 @@ ninja.data = [
           section: "News",},{id: "news-completed-the-first-punishment-on-demand-simulation-its-language-signal-rarely-intervened-which-motivated-a-sharper-comparison-between-a-contribution-history-rule-and-the-same-rule-plus-a-disclosed-language-warning",
           title: 'Completed the first Punishment on Demand simulation. Its language signal rarely intervened, which...',
           description: "",
-          section: "News",},{id: "projects-agentic-supply-chains",
-          title: 'Agentic Supply Chains',
-          description: "Testing how unequal AI capabilities change bargaining and coordination across a multi-tier economy",
+          section: "News",},{id: "projects-calculation-tools-and-supply-chain-performance",
+          title: 'Calculation Tools and Supply Chain Performance',
+          description: "Do AI suppliers and retailers earn more together when both can use calculation tools?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/agentic_supply_chains/";
             },},{id: "projects-buying-information-when-its-use-is-delegated",
@@ -62,24 +62,24 @@ ninja.data = [
           description: "Testing whether text-based rewards track scientific value in AI-driven scientific discovery",
           section: "Projects",handler: () => {
               window.location.href = "/projects/chorus_audit/";
-            },},{id: "projects-news-metadata-and-market-volatility-around-fomc-meetings",
-          title: 'News Metadata and Market Volatility Around FOMC Meetings',
-          description: "Separating exploratory timing patterns from holdout validation around Fed meetings",
+            },},{id: "projects-news-coverage-fomc-minutes-and-stock-market-volatility",
+          title: 'News Coverage, FOMC Minutes, and Stock Market Volatility',
+          description: "Does the link between news and volatility hold up when the return window starts after the meeting?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/fomc_communication/";
-            },},{id: "projects-information-aggregation-in-ai-agent-teams",
-          title: 'Information Aggregation in AI Agent Teams',
-          description: "Holding private evidence fixed while changing who deliberates together",
+            },},{id: "projects-team-composition-and-information-aggregation",
+          title: 'Team Composition and Information Aggregation',
+          description: "Do teams with the same evidence but different members agree on a host city?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/information_aggregation/";
-            },},{id: "projects-group-stability-and-cooperation",
-          title: 'Group Stability and Cooperation',
-          description: "Comparing group stability, peer punishment, and institutional enforcement in repeated public goods games",
+            },},{id: "projects-group-stability-punishment-and-cooperation",
+          title: 'Group Stability, Punishment, and Cooperation',
+          description: "How much do people contribute when they keep the same partners or face penalties?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/kcl_dissertation/";
             },},{id: "projects-lstm-vs-arima-for-gold-forecasting",
           title: 'LSTM vs. ARIMA for Gold Forecasting',
-          description: "Comparative analysis of sequence modeling architectures for financial time series",
+          description: "Could a neural network forecast gold returns more accurately than a time series model?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/lstm_arima/";
             },},{id: "projects-language-monitoring-in-repeated-public-goods-games",
@@ -87,9 +87,9 @@ ninja.data = [
           description: "The opening cost of adding a language-triggered enforcement channel",
           section: "Projects",handler: () => {
               window.location.href = "/projects/punishment_on_demand/";
-            },},{id: "projects-which-reviews-identify-quality",
-          title: 'Which Reviews Identify Quality?',
-          description: "Separating the reviews people prefer from the reviews that help them identify quality",
+            },},{id: "projects-review-preferences-and-judgment-accuracy",
+          title: 'Review Preferences and Judgment Accuracy',
+          description: "Do readers prefer the reviews that best help them judge quality?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/review_information/";
             },},{
@@ -97,7 +97,7 @@ ninja.data = [
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("/assets/pdf/Duo_Wang_CV.pdf?v=20261213", "_blank");
+          window.open("/assets/pdf/Duo_Wang_CV.pdf?v=20261223", "_blank");
         },
       },{
         id: 'social-email',
