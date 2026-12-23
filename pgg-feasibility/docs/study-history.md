@@ -131,7 +131,7 @@ Scores were measured after the game; no language trigger was enabled.
 - Contributions varied across rounds and players.
 - The game net payoff was 1417.8 and enforcement deductions were zero.
 
-Interpretation: One descriptive trajectory; earlier rules differ from the later GPT policy pilot. Scores are not a randomized language-policy intervention or proof of deception.
+Interpretation: One descriptive trajectory; earlier rules differ from the later GPT-6.1 Sol policy pilot. Scores are not a randomized language-policy intervention or proof of deception.
 
 Provenance: `workspace:qwen_language_audit/data.json`, `workspace:qwen_language_audit/verification.json`.
 
@@ -509,11 +509,11 @@ Provenance: `workspace:pgg_reference_inheritance_run/native_run/analysis/PAYOFF_
 
 <a id="mixed-model-screen"></a>
 
-### GPT/Qwen same-state punishment screen
+### GPT-6.1 Sol and Qwen3-8B same-state punishment screen
 
 **Status:** screening. **Version:** original payoff rule; common round-4 state.
 
-Pure GPT, pure Qwen and mixed two-plus-two groups, two repeats, each paired ON/OFF at one common state. One public history; six paired comparisons and 12 arms.
+Pure GPT-6.1 Sol, pure Qwen3-8B and mixed two-plus-two groups, two repeats, each paired ON/OFF at one common state. One public history; six paired comparisons and 12 arms.
 
 Every observed current-round ON-OFF payoff difference was positive.
 

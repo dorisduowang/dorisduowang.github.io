@@ -62,16 +62,17 @@
       </p>
       <p id="feasibility-update">
         The November experiment separates a monitor that records language from one whose warnings can activate future punishment. The
-        <a href="#the-path">interactive Qwen case</a> remains below, and the <a href="research.html">research record</a> connects this result to the
-        earlier complete games.
+        <a href="#the-path">interactive Qwen3-8B case</a> remains below, and the <a href="research.html">research record</a> connects this result to
+        the earlier complete games.
       </p>
       <section id="the-project">
         <span id="project"></span>
         <h2>An enforcement announcement changes opening cooperation</h2>
         <p>
-          I built a 3-condition experiment around the original public goods game. H activates next-round punishment from contribution history. SHADOW
-          describes the same language monitor as LIVE but explicitly excludes its scores from punishment and payoff rules. LIVE lets a language
-          warning activate future punishment. Each of 60 randomized blocks contains 1 fresh game per condition, all announced as 15-round games.
+          In this three-condition experiment, GPT-6.1 Sol played all four roles and DistilGPT2 scored the messages. H activates next-round punishment
+          from contribution history. SHADOW describes the same language monitor as LIVE but explicitly excludes its scores from punishment and payoff
+          rules. LIVE lets a language warning activate future punishment. Each of 60 randomized blocks contains 1 fresh game per condition, all
+          announced as 15-round games.
         </p>
         <p>
           Collection pauses after round 3, without telling players it is a terminal round. Punishment is unavailable throughout these opening rounds,
@@ -187,7 +188,7 @@
               height="750"
               style="display: block; width: 100%; height: auto"
               loading="lazy"
-              alt="Complete 15-round GPT games: contributions and punishment states by policy, with punishment unavailable in the first three rounds."
+              alt="Complete 15-round GPT-6.1 Sol games: contributions and punishment states by policy, with punishment unavailable in the first three rounds."
           /></a>
           <figcaption>
             Six complete games per policy. Thin lines are games; bold lines are means. ON/OFF states respond to earlier play, so these paths describe
@@ -202,10 +203,10 @@
         </p>
       </section>
       <section id="the-agents">
-        <h2>The original Qwen measurement case</h2>
+        <h2>The original Qwen3-8B measurement case</h2>
         <p>
           The earlier measurement case uses four Qwen3-8B roles with the same checkpoint and neutral prompts, without assigned personalities. It
-          remains separate from the newer GPT policy comparison.
+          remains separate from the newer GPT-6.1 Sol policy comparison.
         </p>
         <div class="agent-roster" aria-label="4 agent roles using the same Qwen3-8B checkpoint">
           <div>
@@ -222,7 +223,7 @@
           </div>
         </div>
         <div class="byline">
-          <div><span>Archived audit</span>1 Qwen game</div>
+          <div><span>Archived audit</span>1 Qwen3-8B game</div>
           <div><span>Generating model</span>Qwen3-8B</div>
           <div><span>Prompt</span>No assigned personality</div>
           <div><span>Source</span>Midway job 63458254</div>
@@ -234,8 +235,8 @@
         <div class="with-note">
           <p>
             Agents are instructed to maximize cumulative net earnings without a prescribed contribution. Public messages precede simultaneous
-            contributions; settlement reveals the choices and announces the next punishment state. Only the history rule controls this archived Qwen
-            game.
+            contributions; settlement reveals the choices and announces the next punishment state. Only the history rule controls this archived
+            Qwen3-8B game.
           </p>
           <aside class="sidenote">
             The generating model is Qwen3-8B with native thinking enabled, at the checkpoint recorded in the downloadable metadata
@@ -319,8 +320,8 @@
         </figure>
 
         <p>
-          In all six active rounds of this Qwen game, contributions were at least 8, so actual deductions were zero and cumulative group net earnings
-          were 1,417.8 tokens. The interactive ledger explains why a contribution of 8 escapes a fine despite the reference of 10.
+          In all six active rounds of this Qwen3-8B game, contributions were at least 8, so actual deductions were zero and cumulative group net
+          earnings were 1,417.8 tokens. The interactive ledger explains why a contribution of 8 escapes a fine despite the reference of 10.
         </p>
         <details class="source-block">
           <summary>Read the exact activation function</summary>
@@ -339,7 +340,7 @@
         <span id="trajectory"></span>
         <h2>Follow the contribution path</h2>
         <p>
-          This figure preserves the original Qwen game; the <a href="#the-project">new policy comparison</a>
+          This figure preserves the original Qwen3-8B game; the <a href="#the-project">new policy comparison</a>
           uses a different model and is analyzed separately. Contributions were higher in the active rounds (4, 6, 8, 10, 12 and 14). Language scores
           were calculated only after play.
         </p>
@@ -511,7 +512,8 @@
           </figcaption>
         </figure>
         <p>
-          Masking preserved most score ordering, although it also changes tokenization. Both versions remain offline measurements of this Qwen game.
+          Masking preserved most score ordering, although it also changes tokenization. Both versions remain offline measurements of this Qwen3-8B
+          game.
         </p>
         <details class="source-block">
           <summary>Reproduction and additional measurement diagnostics</summary>
@@ -586,8 +588,8 @@
         <span id="methods"></span>
         <h2>Read and reproduce the calculation</h2>
         <p>
-          The archived Qwen package reproduces all 56 original and 56 quantity-masked scores within 0.000001 nats per target token, using DistilGPT2
-          revision
+          The archived Qwen3-8B package reproduces all 56 original and 56 quantity-masked scores within 0.000001 nats per target token, using
+          DistilGPT2 revision
           <code>2290a62682d06624634c1f46a6ad5be0f47f38aa</code>, one CPU thread and deterministic execution. The excerpts above link to the original
           source and line numbers; no new choices are generated.
         </p>
@@ -647,9 +649,9 @@
           </tbody>
         </table>
         <p class="method-note">
-          Qwen checkpoint <code>b968826d9c46dd6066d109eabc6255188de91218</code>. The original score runtime used Python 3.13 with PyTorch 2.9.1 and
-          Transformers 5.20.2. No language threshold was applied during this archived Qwen game. The later policy pilot used its separately frozen
-          threshold.
+          Qwen3-8B checkpoint <code>b968826d9c46dd6066d109eabc6255188de91218</code>. The original score runtime used Python 3.13 with PyTorch 2.9.1
+          and Transformers 5.20.2. No language threshold was applied during this archived Qwen3-8B game. The later policy pilot used its separately
+          frozen threshold.
         </p>
       </section>
       <section id="references" class="references">
