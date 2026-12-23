@@ -54,7 +54,7 @@ ninja.data = [
               window.location.href = "/projects/agentic_supply_chains/";
             },},{id: "projects-the-private-and-team-value-of-a-forecast",
           title: 'The Private and Team Value of a Forecast',
-          description: "When can helping an AI buyer assess the value of a forecast reduce expected team earnings?",
+          description: "When can helping an AI buyer value a forecast reduce the team’s expected earnings?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/buying-information/";
             },},{id: "projects-auditing-text-based-reward-signals",
