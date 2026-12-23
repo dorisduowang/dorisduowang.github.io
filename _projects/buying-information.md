@@ -2,12 +2,12 @@
 layout: paper
 title: The Private and Team Value of a Forecast
 permalink: /projects/buying-information/
-description: When can helping an AI buyer assess the value of a forecast reduce expected team earnings?
+description: When can helping an AI buyer value a forecast reduce the team’s expected earnings?
 importance: 0
 category: research
 ---
 
-Four divisions share backup capacity, but one pays the entire reservation fee. A forecast can tell the paying division when the backup is unlikely to help. Cancelling saves that division money. The other three lose protection. **When can helping an AI buyer assess the value of a forecast reduce team earnings?**
+Four divisions share backup capacity, but one pays the entire reservation fee. A forecast can tell the paying division when the backup is unlikely to help. Cancelling saves that division money. The other three lose protection. **When can helping an AI buyer value a forecast reduce the team’s expected earnings?**
 
 [**One-page summary**](/assets/pdf/Duo-Wang-Forecast-Overview.pdf) · [**Full paper (16 pages)**](/assets/pdf/Duo-Wang-Buying-Information.pdf)
 
@@ -33,7 +33,9 @@ GPT-6.1 Sol chose correctly throughout, although a rule that ignores price also 
 
 ## Who gains from a better purchase?
 
-Across 116 valid pairs for Claude Sonnet 5.5, replacing the example with the gross display improved 37 decisions for the buyer and worsened two. Expected team earnings rose on average. **Nine of the 37 improvements lowered expected team earnings**, all on a single problem.
+To measure earnings, I matched the example and gross displays for the same problem and layout. Here I include both profitable and unprofitable forecasts and require valid replies only under these two displays. This gives 116 pairs for Claude Sonnet 5.5.
+
+Replacing the example with the gross display raised the buyer’s expected earnings in 37 pairs, lowered them in two and left them unchanged in 77. The team gained 0.027 tokens per pair on average. Of the 37 changes that benefited the buyer, 28 helped the team and **nine reduced expected team earnings**. All nine involved the same forecast.
 
 The reason is visible in two forecasts that each cost 0.07 tokens. One can prompt a new reservation when backup is especially effective. The other can cancel a reservation that still matters to the other divisions.
 
