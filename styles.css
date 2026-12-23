@@ -380,6 +380,271 @@ a {
 .hero-chart-header h2 {
   font: 400 clamp(1.85rem, 2.65vw, 2.55rem)/1.1 var(--serif);
 }
+/* Old links in the paper open its purchase figures in the same two slots. */
+.path-panel,
+.purchase-panel {
+  margin: 0;
+}
+.purchase-panel,
+.purchase-note {
+  display: none;
+}
+.hero:has(.purchase-panel :target) :is(.purchase-panel, .purchase-note) {
+  display: block;
+}
+.hero:has(.purchase-panel :target) :is(.path-panel, .path-note) {
+  display: none;
+}
+.path-panel {
+  --path-first: #ffc479;
+  --path-second: #fb8395;
+  --path-muted: var(--muted);
+}
+.hero-chart-right .path-panel {
+  --path-first: #68cbff;
+  --path-second: #c1a0ff;
+}
+:root[data-theme="day"] .path-panel {
+  --path-first: #a6610c;
+  --path-second: #be3759;
+}
+:root[data-theme="day"] .hero-chart-right .path-panel {
+  --path-first: #0075ac;
+  --path-second: #7040bd;
+}
+.path-color-0 {
+  color: var(--path-first);
+}
+.path-color-1 {
+  color: var(--path-second);
+}
+.path-head,
+.path-metric,
+.path-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+.path-head {
+  align-items: center;
+}
+.path-source,
+.path-filter select {
+  font: 400 0.76rem/1.4 var(--sans);
+  color: var(--muted);
+}
+.path-source {
+  white-space: nowrap;
+  padding: 0.5rem 0;
+}
+.path-source span {
+  display: inline-block;
+  margin-left: 0.1em;
+  transition: transform 0.2s;
+}
+.path-source:hover span {
+  transform: translate(2px, -2px);
+}
+.path-filter {
+  position: relative;
+}
+.path-filter select {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: right;
+  text-align-last: right;
+  padding: 0.5rem 0.99rem 0.5rem 0;
+  cursor: pointer;
+  max-width: 100%;
+}
+.path-source:hover,
+.path-filter select:hover,
+.path-filter select:focus-visible {
+  color: var(--ink);
+}
+.path-filter::after {
+  content: "";
+  position: absolute;
+  right: 0.12rem;
+  top: calc(50% - 0.3rem);
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 1.4px 1.4px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.path-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 0.16rem;
+}
+.path-plot {
+  position: relative;
+  margin: 0.8rem 0 0.4rem;
+  line-height: 0;
+}
+.path-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.path-grid {
+  fill: var(--path-muted);
+  font: 400 11.5px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.path-grid path {
+  stroke: var(--grid);
+  stroke-width: 0.85;
+  stroke-dasharray: 2 3;
+}
+.path-grid path:first-of-type {
+  stroke-dasharray: none;
+}
+.path-guide {
+  stroke: var(--muted);
+  stroke-dasharray: 2 2;
+  opacity: 0.7;
+}
+.path-line {
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.path-color-1 .path-line {
+  stroke-dasharray: 5 3.4;
+}
+.path-mark,
+.path-pick {
+  fill: currentColor;
+}
+.path-mark,
+.path-center {
+  stroke: var(--page);
+  stroke-width: 1.2;
+}
+.path-scrub {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(11.3475% - 9px);
+  width: calc(84.3972% + 18px);
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.path-scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+}
+.path-scrub::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+}
+.path-plot:has(.path-scrub:focus-visible) {
+  outline: 1px solid var(--muted);
+  outline-offset: 4px;
+}
+.path-metric {
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0.5rem 0 0.3rem;
+}
+.path-metric span + span,
+.path-value dd {
+  font: 400 0.77rem/1.45 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.path-metric b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.path-value {
+  line-height: 1.7;
+  align-items: center;
+}
+.path-value dt {
+  font-size: 0.85rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.path-value dd {
+  font-size: 0.85rem;
+}
+.path-value i {
+  position: relative;
+  width: 1.2rem;
+  border-top: 2px solid var(--path-first);
+}
+.path-value i::before {
+  content: "";
+  background: var(--path-first);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 3px);
+}
+.path-value + .path-value i {
+  border-top: 2px dashed var(--path-second);
+}
+.path-value + .path-value i::before {
+  background: var(--path-second);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.hero-chart-note.path-note {
+  max-width: 63rem;
+  text-wrap: balance;
+  font: 400 0.8rem/1.55 var(--sans);
+}
+@media (min-width: 70.01rem) and (max-height: 55rem) {
+  .hero-chart:has(.path-panel) {
+    top: -0.55rem;
+  }
+}
+.path-plot:is(:hover, :focus-within) .path-guide {
+  stroke: var(--ink);
+  opacity: 1;
+}
+.path-plot:is(:hover, :focus-within) .path-center {
+  stroke-width: 1.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="running"] .path-ink {
+    animation: trace-path 0.86s cubic-bezier(0.22, 0.65, 0.26, 1) both;
+  }
+  [data-motion="running"] .hero-chart-right .path-ink {
+    animation-delay: 0.22s;
+  }
+}
+@keyframes trace-path {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+
 .hero-chart-header code,
 .hero-chart-note {
   color: var(--muted);

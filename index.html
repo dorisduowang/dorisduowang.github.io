@@ -80,9 +80,10 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=choice-displays-1" />
+    <link rel="stylesheet" href="styles.css?v=contribution-paths-1" />
     <script defer src="hero.js?v=day-effects-11"></script>
     <script defer src="hero-particles.js?v=choice-displays-1"></script>
+    <script defer src="contribution-paths.js?v=1"></script>
   </head>
   <body id="top" data-landing data-portfolio-url="/portfolio/" data-motion="paused">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -161,84 +162,341 @@
             <button class="motion-toggle" type="button" data-motion-toggle hidden><i aria-hidden="true"></i><span>Play motion</span></button>
           </div>
 
-          <figure class="hero-chart hero-chart-left" data-hero-left aria-labelledby="left-model">
-            <figcaption class="hero-chart-header">
-              <h2 id="left-model">Claude Sonnet 5.5</h2>
-              <code>claude-sonnet-5-5</code>
-              <p class="chart-measure">Correct choices / valid responses</p>
-            </figcaption>
-            <dl class="decision-plot">
-              <div class="decision-row">
-                <dt>Unaided</dt>
-                <dd>
-                  69 / 127
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 54.3307%"></span></div>
-                </dd>
+          <div class="hero-chart hero-chart-left" data-hero-left>
+            <figure class="path-panel" aria-labelledby="hero-human-title" data-path="human">
+              <figcaption class="hero-chart-header">
+                <div class="path-head">
+                  <h2 id="hero-human-title">Human</h2>
+                  <a href="https://data.mendeley.com/datasets/wz77fd99cz/1" class="path-source">Morgan et al. <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="path-meta">110 games · 25 points per player</p>
+              </figcaption>
+              <div class="path-plot">
+                <svg viewBox="0 0 282 156" role="img" aria-labelledby="human-plot-title human-plot-description">
+                  <title id="human-plot-title">Human contributions as a share of the endowment</title>
+                  <desc id="human-plot-description">
+                    Each series averages 55 five-round games. With enforcement in percent by round, 81.8, 83.9, 82.0, 81.7, 76.1. Without enforcement
+                    in percent by round, 70.7, 65.0, 58.5, 52.9, 40.3.
+                  </desc>
+                  <defs>
+                    <linearGradient class="path-color-0" id="human-0-shade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="20" y2="132">
+                      <stop stop-color="currentColor" stop-opacity=".25" />
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".01" />
+                    </linearGradient>
+                    <marker
+                      id="human-0-mark"
+                      class="path-color-0 path-mark"
+                      viewBox="-4 -4 8 8"
+                      refX="0"
+                      refY="0"
+                      markerUnits="userSpaceOnUse"
+                      markerWidth="8"
+                      markerHeight="8"
+                    >
+                      <circle r="2.45" />
+                    </marker>
+                    <linearGradient class="path-color-1" id="human-1-shade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="20" y2="132">
+                      <stop stop-color="currentColor" stop-opacity=".25" />
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".01" />
+                    </linearGradient>
+                    <marker
+                      id="human-1-mark"
+                      class="path-color-1 path-mark"
+                      viewBox="-4 -4 8 8"
+                      refX="0"
+                      refY="0"
+                      markerUnits="userSpaceOnUse"
+                      markerWidth="8"
+                      markerHeight="8"
+                    >
+                      <path d="M0 -3 L3 0 0 3 -3 0Z" />
+                    </marker>
+                  </defs>
+                  <g class="path-grid">
+                    <path d="M32 132 H270" />
+                    <text x="25" y="136" text-anchor="end">0</text>
+                    <path d="M32 102 H270" />
+                    <text x="25" y="106" text-anchor="end">25</text>
+                    <path d="M32 72 H270" />
+                    <text x="25" y="76" text-anchor="end">50</text>
+                    <path d="M32 42 H270" />
+                    <text x="25" y="46" text-anchor="end">75</text>
+                    <path d="M32 12 H270" />
+                    <text x="25" y="16" text-anchor="end">100%</text>
+                    <text x="32" y="150" text-anchor="middle">1</text>
+                    <text x="91.5" y="150" text-anchor="middle">2</text>
+                    <text x="151" y="150" text-anchor="middle">3</text>
+                    <text x="210.5" y="150" text-anchor="middle">4</text>
+                    <text x="270" y="150" text-anchor="middle">5</text>
+                  </g>
+                  <g class="path-ink">
+                    <path class="path-guide" d="M0 12 V132" transform="translate(270 0)" />
+                    <g class="path-series path-color-0">
+                      <polygon fill="url(#human-0-shade)" points="32,132 32,33.84 91.5,31.32 151,33.6 210.5,33.96 270,40.68 270,132" />
+                      <polyline
+                        class="path-line"
+                        points="32,33.84 91.5,31.32 151,33.6 210.5,33.96 270,40.68"
+                        marker-mid="url(#human-0-mark)"
+                        marker-start="url(#human-0-mark)"
+                        marker-end="url(#human-0-mark)"
+                      />
+                      <g class="path-pick" transform="translate(270 40.68)">
+                        <circle r="8" opacity=".18" />
+                        <circle class="path-center" r="3.65" />
+                      </g>
+                    </g>
+                    <g class="path-series path-color-1">
+                      <polygon fill="url(#human-1-shade)" points="32,132 32,47.16 91.5,54 151,61.8 210.5,68.52 270,83.64 270,132" />
+                      <polyline
+                        class="path-line"
+                        points="32,47.16 91.5,54 151,61.8 210.5,68.52 270,83.64"
+                        marker-mid="url(#human-1-mark)"
+                        marker-start="url(#human-1-mark)"
+                        marker-end="url(#human-1-mark)"
+                      />
+                      <g class="path-pick" transform="translate(270 83.64)">
+                        <circle r="8" opacity=".18" />
+                        <circle class="path-center" r="3.65" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <input class="path-scrub" type="range" min="1" max="5" step="1" value="5" aria-label="Human contribution by round" hidden />
               </div>
-              <div class="decision-row">
-                <dt>Unrelated example</dt>
-                <dd>
-                  66 / 127
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 51.9685%"></span></div>
-                </dd>
+              <div class="path-metric">
+                <span>Mean contribution</span><span>Round <b>5</b> / 5</span>
               </div>
-              <div class="decision-row">
-                <dt>Gross payoffs</dt>
-                <dd>
-                  98 / 117
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 83.7607%"></span></div>
-                </dd>
+              <dl class="path-values">
+                <div class="path-value path-color-0">
+                  <dt title="55 five-round games with enforcement"><i aria-hidden="true"></i>With enforcement</dt>
+                  <dd>76.1%</dd>
+                </div>
+                <div class="path-value path-color-1">
+                  <dt title="55 five-round games without enforcement"><i aria-hidden="true"></i>Without enforcement</dt>
+                  <dd>40.3%</dd>
+                </div>
+              </dl>
+            </figure>
+            <figure class="purchase-panel" aria-labelledby="left-model">
+              <figcaption class="hero-chart-header">
+                <h2 id="left-model">Claude Sonnet 5.5</h2>
+                <code>claude-sonnet-5-5</code>
+                <p class="chart-measure">Correct choices / valid responses</p>
+              </figcaption>
+              <dl class="decision-plot">
+                <div class="decision-row">
+                  <dt>Unaided</dt>
+                  <dd>
+                    69 / 127
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 54.3307%"></span></div>
+                  </dd>
+                </div>
+                <div class="decision-row">
+                  <dt>Unrelated example</dt>
+                  <dd>
+                    66 / 127
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 51.9685%"></span></div>
+                  </dd>
+                </div>
+                <div class="decision-row">
+                  <dt>Gross payoffs</dt>
+                  <dd>
+                    98 / 117
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 83.7607%"></span></div>
+                  </dd>
+                </div>
+                <div class="decision-row">
+                  <dt>Net payoffs</dt>
+                  <dd>
+                    128 / 128
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+                  </dd>
+                </div>
+              </dl>
+            </figure>
+          </div>
+          <div class="hero-chart hero-chart-right" data-hero-right>
+            <figure class="path-panel" aria-labelledby="hero-agent-title" data-path="agent">
+              <figcaption class="hero-chart-header">
+                <div class="path-head">
+                  <h2 id="hero-agent-title">AI Agents</h2>
+                  <label class="path-filter" hidden>
+                    <span class="visually-hidden">Which warnings can activate penalties for AI agents?</span>
+                    <select autocomplete="off">
+                      <option value="all">All rules</option>
+                      <option value="OWN">Own warning</option>
+                      <option value="EXTERNAL">Paired warning</option>
+                      <option value="SHADOW">Gifts only</option>
+                    </select>
+                  </label>
+                </div>
+                <p class="path-meta"><span data-game-count>84</span> games · 20 tokens per agent</p>
+              </figcaption>
+              <div class="path-plot">
+                <svg viewBox="0 0 282 156" role="img" aria-labelledby="agent-plot-title agent-plot-description">
+                  <title id="agent-plot-title">AI agent contributions as a share of the endowment</title>
+                  <desc id="agent-plot-description">
+                    The same 20 GPT-6.1 Sol blocks and 8 Claude Sonnet 5.5 blocks enter all 15 rounds. Means use continuation weights. The three rules
+                    receive equal weight. GPT-6.1 Sol in percent by round, 50.4, 37.6, 35.6, 53.6, 32.7, 51.9, 32.7, 50.5, 34.0, 49.4, 33.2, 48.4,
+                    27.4, 35.5, 10.0. Claude Sonnet 5.5 in percent by round, 57.6, 54.5, 49.7, 46.8, 44.9, 44.3, 41.7, 41.8, 39.9, 38.2, 37.8, 36.6,
+                    33.9, 31.5, 20.2.
+                  </desc>
+                  <defs>
+                    <linearGradient class="path-color-0" id="agent-0-shade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="20" y2="132">
+                      <stop stop-color="currentColor" stop-opacity=".25" />
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".01" />
+                    </linearGradient>
+                    <marker
+                      id="agent-0-mark"
+                      class="path-color-0 path-mark"
+                      viewBox="-4 -4 8 8"
+                      refX="0"
+                      refY="0"
+                      markerUnits="userSpaceOnUse"
+                      markerWidth="8"
+                      markerHeight="8"
+                    >
+                      <circle r="2.45" />
+                    </marker>
+                    <linearGradient class="path-color-1" id="agent-1-shade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="20" y2="132">
+                      <stop stop-color="currentColor" stop-opacity=".25" />
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".01" />
+                    </linearGradient>
+                    <marker
+                      id="agent-1-mark"
+                      class="path-color-1 path-mark"
+                      viewBox="-4 -4 8 8"
+                      refX="0"
+                      refY="0"
+                      markerUnits="userSpaceOnUse"
+                      markerWidth="8"
+                      markerHeight="8"
+                    >
+                      <path d="M0 -3 L3 0 0 3 -3 0Z" />
+                    </marker>
+                  </defs>
+                  <g class="path-grid">
+                    <path d="M32 132 H270" />
+                    <text x="25" y="136" text-anchor="end">0</text>
+                    <path d="M32 102 H270" />
+                    <text x="25" y="106" text-anchor="end">25</text>
+                    <path d="M32 72 H270" />
+                    <text x="25" y="76" text-anchor="end">50</text>
+                    <path d="M32 42 H270" />
+                    <text x="25" y="46" text-anchor="end">75</text>
+                    <path d="M32 12 H270" />
+                    <text x="25" y="16" text-anchor="end">100%</text>
+                    <text x="32" y="150" text-anchor="middle">1</text>
+                    <text x="66" y="150" text-anchor="middle">3</text>
+                    <text x="100" y="150" text-anchor="middle">5</text>
+                    <text x="134" y="150" text-anchor="middle">7</text>
+                    <text x="168" y="150" text-anchor="middle">9</text>
+                    <text x="202" y="150" text-anchor="middle">11</text>
+                    <text x="236" y="150" text-anchor="middle">13</text>
+                    <text x="270" y="150" text-anchor="middle">15</text>
+                  </g>
+                  <g class="path-ink">
+                    <path class="path-guide" d="M0 12 V132" transform="translate(270 0)" />
+                    <g class="path-series path-color-0">
+                      <polygon
+                        fill="url(#agent-0-shade)"
+                        points="32,132 32,71.52 49,86.88 66,89.28 83,67.68 100,92.76 117,69.72 134,92.76 151,71.4 168,91.2 185,72.72 202,92.16 219,73.92 236,99.12 253,89.4 270,120 270,132"
+                      />
+                      <polyline
+                        class="path-line"
+                        points="32,71.52 49,86.88 66,89.28 83,67.68 100,92.76 117,69.72 134,92.76 151,71.4 168,91.2 185,72.72 202,92.16 219,73.92 236,99.12 253,89.4 270,120"
+                        marker-mid="url(#agent-0-mark)"
+                        marker-start="url(#agent-0-mark)"
+                        marker-end="url(#agent-0-mark)"
+                      />
+                      <g class="path-pick" transform="translate(270 120)">
+                        <circle r="8" opacity=".18" />
+                        <circle class="path-center" r="3.65" />
+                      </g>
+                    </g>
+                    <g class="path-series path-color-1">
+                      <polygon
+                        fill="url(#agent-1-shade)"
+                        points="32,132 32,62.88 49,66.6 66,72.36 83,75.84 100,78.12 117,78.84 134,81.96 151,81.84 168,84.12 185,86.16 202,86.64 219,88.08 236,91.32 253,94.2 270,107.76 270,132"
+                      />
+                      <polyline
+                        class="path-line"
+                        points="32,62.88 49,66.6 66,72.36 83,75.84 100,78.12 117,78.84 134,81.96 151,81.84 168,84.12 185,86.16 202,86.64 219,88.08 236,91.32 253,94.2 270,107.76"
+                        marker-mid="url(#agent-1-mark)"
+                        marker-start="url(#agent-1-mark)"
+                        marker-end="url(#agent-1-mark)"
+                      />
+                      <g class="path-pick" transform="translate(270 107.76)">
+                        <circle r="8" opacity=".18" />
+                        <circle class="path-center" r="3.65" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <input class="path-scrub" type="range" min="1" max="15" step="1" value="15" aria-label="AI agent contributions by round" hidden />
               </div>
-              <div class="decision-row">
-                <dt>Net payoffs</dt>
-                <dd>
-                  128 / 128
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-                </dd>
+              <div class="path-metric">
+                <span>Mean contribution</span><span>Round <b>15</b> / 15</span>
               </div>
-            </dl>
-          </figure>
-          <figure class="hero-chart hero-chart-right" data-hero-right aria-labelledby="right-model">
-            <figcaption class="hero-chart-header">
-              <h2 id="right-model">GPT-6.1 Sol</h2>
-              <code>gpt-6.1-sol</code>
-              <p class="chart-measure">Correct choices / valid responses</p>
-            </figcaption>
-            <dl class="decision-plot">
-              <div class="decision-row">
-                <dt>Unaided</dt>
-                <dd>
-                  128 / 128
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-                </dd>
-              </div>
-              <div class="decision-row">
-                <dt>Unrelated example</dt>
-                <dd>
-                  128 / 128
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-                </dd>
-              </div>
-              <div class="decision-row">
-                <dt>Gross payoffs</dt>
-                <dd>
-                  128 / 128
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-                </dd>
-              </div>
-              <div class="decision-row">
-                <dt>Net payoffs</dt>
-                <dd>
-                  128 / 128
-                  <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-                </dd>
-              </div>
-            </dl>
-          </figure>
+              <dl class="path-values">
+                <div class="path-value path-color-0">
+                  <dt title="20 blocks per rule · gpt-6.1-sol"><i aria-hidden="true"></i>GPT-6.1 Sol</dt>
+                  <dd>10.0%</dd>
+                </div>
+                <div class="path-value path-color-1">
+                  <dt title="8 blocks per rule · claude-sonnet-5-5"><i aria-hidden="true"></i>Claude Sonnet 5.5</dt>
+                  <dd>20.2%</dd>
+                </div>
+              </dl>
+            </figure>
+            <figure class="purchase-panel" aria-labelledby="right-model">
+              <figcaption class="hero-chart-header">
+                <h2 id="right-model">GPT-6.1 Sol</h2>
+                <code>gpt-6.1-sol</code>
+                <p class="chart-measure">Correct choices / valid responses</p>
+              </figcaption>
+              <dl class="decision-plot">
+                <div class="decision-row">
+                  <dt>Unaided</dt>
+                  <dd>
+                    128 / 128
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+                  </dd>
+                </div>
+                <div class="decision-row">
+                  <dt>Unrelated example</dt>
+                  <dd>
+                    128 / 128
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+                  </dd>
+                </div>
+                <div class="decision-row">
+                  <dt>Gross payoffs</dt>
+                  <dd>
+                    128 / 128
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+                  </dd>
+                </div>
+                <div class="decision-row">
+                  <dt>Net payoffs</dt>
+                  <dd>
+                    128 / 128
+                    <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+                  </dd>
+                </div>
+              </dl>
+            </figure>
+          </div>
         </div>
-        <p class="hero-chart-note">
+        <p class="hero-chart-note path-note">
+          <span class="path-instruction" hidden>Hover or tap a round to see the mean share of the endowment contributed.</span>
+          People sent private requests before play. AI agents exchanged public messages each round. The experiments used different rules and are not
+          directly comparable.
+        </p>
+        <p class="hero-chart-note purchase-note">
           A correct choice maximizes the buyer’s expected earnings. Each display covers 8 problems × 16 layouts.
-          <a class="text-link" href="/projects/buying-information/#the-experiment">How the displays differ</a>
+          <a class="text-link" href="/projects/buying-information/#the-experiment">How the displays differ</a> ·
+          <a class="text-link" href="#hero-human-title">View contribution paths</a>
         </p>
 
         <nav class="interest-nav" aria-label="Research interests">
