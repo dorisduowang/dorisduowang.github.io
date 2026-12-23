@@ -9,7 +9,7 @@ category: research
 
 Four divisions share backup capacity, but one pays the entire reservation fee. A forecast can tell the paying division when the backup is unlikely to help. Cancelling saves that division money. The other three lose protection. **When can helping an AI buyer assess the value of a forecast reduce team earnings?**
 
-[**Draft PDF**](/assets/pdf/Duo-Wang-Buying-Information.pdf) · 16 pages
+[**One-page summary**](/assets/pdf/Duo-Wang-Forecast-Overview.pdf) · [**Full paper (16 pages)**](/assets/pdf/Duo-Wang-Buying-Information.pdf)
 
 ## The experiment
 
