@@ -323,7 +323,7 @@ a {
   --portrait-width: clamp(25rem, 49vh, 32.5rem);
   display: grid;
   grid-template-areas:
-    "human portrait agent"
+    "leftmodel portrait rightmodel"
     "title title title";
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
   grid-template-rows: minmax(var(--stage-height), auto) auto;
@@ -345,19 +345,19 @@ a {
 .hero-chart {
   position: relative;
   z-index: 3;
-  width: min(100%, 16.75rem);
+  width: min(100%, 18rem);
   min-width: 0;
   margin: 0;
   padding-top: 0.75rem;
   border-top: 1px solid var(--rule);
 }
 
-.hero-chart-human {
-  grid-area: human;
+.hero-chart-left {
+  grid-area: leftmodel;
   justify-self: end;
 }
-.hero-chart-agent {
-  grid-area: agent;
+.hero-chart-right {
+  grid-area: rightmodel;
 }
 
 .hero-chart::after {
@@ -367,115 +367,74 @@ a {
   content: "";
   pointer-events: none;
 }
-.hero-chart-human::after {
+.hero-chart-left::after {
   background: var(--particle-crystal);
   opacity: var(--crystal-source, 0);
 }
-.hero-chart-agent::after {
+.hero-chart-right::after {
   background: var(--particle-accent);
   box-shadow: 0 0 0.65rem color-mix(in srgb, var(--particle-accent) 34%, transparent);
   opacity: var(--crystal-arrival, 0);
 }
 
-.hero-chart-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.18rem 0.55rem;
-}
 .hero-chart-header h2 {
-  font: 400 1.9rem/1.05 var(--serif);
+  font: 400 clamp(1.85rem, 2.65vw, 2.55rem)/1.1 var(--serif);
 }
-.hero-chart-header p,
-.chart-measure,
-.chart-x-label,
+.hero-chart-header code,
 .hero-chart-note {
   color: var(--muted);
-  font: 400 0.7rem/1.4 var(--mono);
+  font: 400 0.72rem/1.45 var(--mono);
 }
 .chart-measure {
-  margin-block: 0.8rem 0.35rem;
-}
-.hero-plot {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.hero-plot text {
-  fill: var(--muted);
-  font: 400 11.5px var(--mono);
-}
-.chart-grid {
-  fill: none;
-  stroke: var(--grid);
-  stroke-width: 1;
-}
-.chart-series {
-  fill: none;
-  stroke: var(--series);
-  stroke-width: 1.65;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.chart-human-off {
-  stroke: var(--series-muted);
-  stroke-dasharray: 4 4;
-}
-.chart-dot {
-  fill: var(--series);
-}
-.chart-dot-off {
-  fill: var(--series-muted);
-}
-.chart-sanction {
-  fill: var(--sanction);
-  fill-opacity: var(--sanction-opacity);
-}
-.chart-x-label {
-  margin-inline-start: 10%;
-  text-align: center;
-}
-.chart-caption {
-  margin-top: 0.52rem;
-}
-.chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.16rem 0.75rem;
+  margin: 1.2rem 0 0.9rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  font-size: 0.74rem;
-  line-height: 1.35;
 }
-.chart-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
+.decision-plot {
+  display: grid;
+  gap: 1rem;
 }
-.legend-line {
-  width: 0.8rem;
-  border-top: 1px solid var(--series);
+.decision-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding-bottom: 0.7rem;
+  align-items: baseline;
+  line-height: 1.25;
 }
-.legend-dashed {
-  border-top-color: var(--series-muted);
-  border-top-style: dashed;
+.decision-row dt {
+  font-size: 0.85rem;
 }
-.legend-band {
-  width: 0.62rem;
-  height: 0.65rem;
-  background: color-mix(in srgb, var(--sanction) 20%, transparent);
+.decision-row dd {
+  font: 400 0.76rem/1.25 var(--mono);
+  white-space: nowrap;
 }
-.chart-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  margin-top: 0.375rem;
+.decision-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.33rem;
+  background: var(--grid);
 }
-.chart-link:focus-visible {
-  outline-offset: 2px;
+.decision-bar span {
+  display: block;
+  height: 100%;
+  background: var(--series-muted);
 }
-
+.decision-row:last-child .decision-bar span {
+  background: #95bce0;
+}
+:root[data-theme="day"] .decision-row:last-child .decision-bar span {
+  background: #235987;
+}
+.decision-row:last-child dt,
+.decision-row:last-child dd {
+  font-weight: 600;
+}
+.hero-chart-note .text-link {
+  color: var(--muted);
+  font: inherit;
+}
 .hero-chart-note {
   margin: 0.7rem auto 0.2rem;
   text-align: center;
@@ -811,7 +770,7 @@ a {
     grid-template-areas:
       "portrait portrait"
       "title title"
-      "human agent";
+      "leftmodel rightmodel";
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero-chart {
@@ -882,7 +841,7 @@ a {
 
 @media (max-width: 560px) {
   .hero-stage {
-    grid-template-areas: "portrait" "title" "human" "agent";
+    grid-template-areas: "portrait" "title" "leftmodel" "rightmodel";
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-chart {

@@ -4,10 +4,10 @@
   const portrait = stage?.querySelector(".portrait-plate");
   const video = portrait?.querySelector(".landing-video");
   const scan = portrait?.querySelector(".portrait-scan");
-  const humanChart = stage?.querySelector("[data-hero-human]");
-  const agentChart = stage?.querySelector("[data-hero-agent]");
+  const leftChart = stage?.querySelector("[data-hero-left]");
+  const rightChart = stage?.querySelector("[data-hero-right]");
   const context = canvas?.getContext("2d");
-  if (!context || !video || !humanChart || !agentChart) return;
+  if (!context || !video || !leftChart || !rightChart) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 767px)");
@@ -139,7 +139,7 @@
     return Math.min(width - 1, chart.x + chart.width + 4 + 0.7 * spread);
   }
 
-  function makeTrack({ plate, human, agent, stacked }, lane) {
+  function makeTrack({ plate, leftPanel, rightPanel, stacked }, lane) {
     const spread = lane / (laneCount - 1);
     const center = point(plate, 0.486, 0.355);
     const radiusX = plate.width * mix(0.254, 0.29, spread);
@@ -166,10 +166,10 @@
     const handle = (signedDistance) => ({ x: seam.x + tangent.x * signedDistance, y: seam.y + tangent.y * signedDistance });
 
     const outgoing = !stacked
-      ? { x: mix(human.x + human.width, plate.x, 0.22), y: point(plate, 0, 0.24 + 0.16 * spread).y }
+      ? { x: mix(leftPanel.x + leftPanel.width, plate.x, 0.22), y: point(plate, 0, 0.24 + 0.16 * spread).y }
       : point(plate, 0.008 + spread * 0.02, 0.25 + 0.15 * spread);
-    const railX = chartRail(agent, spread);
-    const incoming = chartLanding(agent, stacked, spread);
+    const railX = chartRail(rightPanel, spread);
+    const incoming = chartLanding(rightPanel, stacked, spread);
 
     const points = [outgoing];
     appendCurve(points, outgoing, { x: mix(outgoing.x, seam.x, 0.46), y: plate.y - plate.height * 0.02 }, handle(-plate.width * 0.32), seam);
@@ -206,7 +206,7 @@
     const departure = crossing(0, 1, (time) => loopProgress(time) < exitProgress);
     const speed = loop.length * (0.76 + 1.44 * departure * (1 - departure));
     const from = sample(loop.samples, exitProgress);
-    const landing = makeLanding(from, tangent, plate, agent, stacked, spread, depthScale);
+    const landing = makeLanding(from, tangent, plate, rightPanel, stacked, spread, depthScale);
     const duration = (1.48 * landing.length) / speed;
 
     return {
@@ -340,13 +340,13 @@
     painted = true;
   }
 
-  function crystalTransferPoint(progress, from, { plate, agent, stacked }, spread) {
-    const end = chartLanding(agent, stacked, spread);
+  function crystalTransferPoint(progress, from, { plate, rightPanel, stacked }, spread) {
+    const end = chartLanding(rightPanel, stacked, spread);
     const first = { x: from.x + plate.width * 0.18, y: from.y + (spread - 0.65) * plate.height * 0.17 };
     const travel = 1 - (1 - progress) ** 2.35;
     if (!stacked) return cubic(from, first, { x: end.x - 45, y: end.y }, end, travel);
 
-    const bend = { x: chartRail(agent, spread), y: end.y - 13 };
+    const bend = { x: chartRail(rightPanel, spread), y: end.y - 13 };
     if (travel < 0.82) {
       return cubic(from, first, { x: bend.x, y: mix(from.y, bend.y, 0.65) }, bend, travel / 0.82);
     }
@@ -357,8 +357,8 @@
     drawScan(sourceTime, place, pose.roll);
     clear();
     if (!crystalLayout) return;
-    const { plate, human, stacked } = crystalLayout;
-    const launch = stacked ? { x: plate.x - 12, width: 0 } : human;
+    const { plate, leftPanel, stacked } = crystalLayout;
+    const launch = stacked ? { x: plate.x - 12, width: 0 } : leftPanel;
     const roots = anchors?.length ? anchors : [crystalCentroid];
     const idle = time < loop.idleEnd ? 0.23 * Math.sin((Math.PI * time) / loop.idleEnd) ** 2 : 0;
     const hold = time >= loop.growthEnd && time < loop.holdEnd ? 0.28 * Math.sin(((time - loop.growthEnd) * Math.PI) / 2) ** 2 : 0;
@@ -516,9 +516,9 @@
     }
 
     const plate = bounds(portrait);
-    const human = bounds(humanChart);
-    const agent = bounds(agentChart);
-    if (!plate || !human || !agent) return;
+    const leftPanel = bounds(leftChart);
+    const rightPanel = bounds(rightChart);
+    if (!plate || !leftPanel || !rightPanel) return;
 
     const previousWidth = width;
     const previousHeight = height;
@@ -534,7 +534,7 @@
       context.setTransform(density, 0, 0, density, 0, 0);
       painted = false;
     }
-    crystalLayout = { plate, human, agent, stacked: agent.y > plate.y + 0.75 * plate.height };
+    crystalLayout = { plate, leftPanel, rightPanel, stacked: rightPanel.y > plate.y + 0.75 * plate.height };
     head = { ...point(plate, 0.486, 0.322), radiusX: plate.width * 0.174, radiusY: plate.height * 0.23 };
     tracks = Array.from({ length: laneCount }, (_, lane) => makeTrack(crystalLayout, lane));
     const lastArrival = Math.max(...particles.map(({ begin, duration, lane }) => begin + duration * tracks[lane].end));
@@ -570,7 +570,7 @@
   });
   if (typeof ResizeObserver !== "undefined") {
     const observer = new ResizeObserver(measure);
-    [stage, portrait, humanChart, agentChart].forEach((element) => observer.observe(element));
+    [stage, portrait, leftChart, rightChart].forEach((element) => observer.observe(element));
   }
   if (typeof IntersectionObserver !== "undefined") {
     const observer = new IntersectionObserver(
