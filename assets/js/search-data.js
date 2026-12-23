@@ -52,9 +52,9 @@ ninja.data = [
           description: "Do AI suppliers and retailers earn more together when both can use calculation tools?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/agentic_supply_chains/";
-            },},{id: "projects-buying-information-when-its-use-is-delegated",
-          title: 'Buying Information When Its Use Is Delegated',
-          description: "When does helping an AI buyer choose which information to buy benefit its team? An experiment in a public goods game.",
+            },},{id: "projects-the-private-and-team-value-of-a-forecast",
+          title: 'The Private and Team Value of a Forecast',
+          description: "When can helping an AI buyer assess the value of a forecast reduce expected team earnings?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/buying-information/";
             },},{id: "projects-auditing-text-based-reward-signals",
