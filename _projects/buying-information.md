@@ -1,43 +1,53 @@
 ---
 layout: paper
-title: Buying Information When Its Use Is Delegated
+title: The Private and Team Value of a Forecast
 permalink: /projects/buying-information/
-description: When does helping an AI buyer choose which information to buy benefit its team? An experiment in a public goods game.
+description: When can helping an AI buyer assess the value of a forecast reduce expected team earnings?
 importance: 0
 category: research
 ---
 
-An AI agent pays for information. A program uses it to make the best decision for that agent. Does the agent know when the information is worth buying? And who else benefits when it chooses well?
+Four divisions share backup capacity, but one pays the entire reservation fee. A forecast can tell the paying division when the backup is unlikely to help. Cancelling saves that division money. The other three lose protection. **When can helping an AI buyer assess the value of a forecast reduce team earnings?**
 
-[**Draft PDF**](/assets/pdf/Duo-Wang-Buying-Information.pdf) · 29 pages
+[**Draft PDF**](/assets/pdf/Duo-Wang-Buying-Information.pdf) · 16 pages
 
 ## The experiment
 
-I study these questions in a four-player public goods game. A warning can trigger penalties for all four players. One player can apply for a scarce resource that a teammate would otherwise receive. The report tells the program how losing that resource would change the teammate’s probability of triggering a warning. The buyer pays for information and a successful application. Everyone shares the consequences.
+I adapted the last two rounds of a public goods game into a token lottery with the same payoffs as the reservation problem. An AI buyer decides whether to pay for information. A fixed program uses it to maximize the buyer’s expected earnings. I calculate expected team earnings by adding the four divisions’ payoffs. There are no live teammates.
 
-I fixed the program’s decision rule so that it always maximized the buyer’s expected earnings with the information available. I then varied what the buyer saw before ordering. Unaided buyers saw the rules and prices. A second group also saw two example totals from an unrelated problem. The gross display showed expected earnings before the report fee. The net display deducted the fee. None of these displays revealed the report itself.
+I ran 624 requests each for **GPT-6.1 Sol** (`gpt-6.1-sol`) and **Claude Sonnet 5.5** (`claude-sonnet-5-5`). I analyzed the 1,248 purchase and valuation requests in Python. The main comparison uses eight problems in 16 layouts each. I varied what the buyer saw, keeping prices and payoffs fixed within each problem.
 
-I ran 624 requests each with **OpenAI GPT-6.1 Sol** (`gpt-6.1-sol`) and **Anthropic Claude Sonnet 5.5** (`claude-sonnet-5-5`). The 1,248 requests included purchase decisions and separate numerical valuations. Each of eight core problems appeared in 16 layouts per display. I compared matched choices using paired randomization tests with a Holm adjustment.
+The unaided display gives the inputs. The example adds two numbers from an unrelated problem. The gross display shows the expected earnings from buying and skipping, leaving the buyer to deduct the forecast price. A fourth display deducts the price as well. The [full results by display](/#left-model) count both correct purchases and correct skips.
 
-The [homepage figures](/#left-model) count both profitable reports bought and unprofitable reports declined. Claude Sonnet 5.5 returned 13 invalid answers, one unaided, one with the unrelated example and 11 with gross payoffs. GPT-6.1 Sol returned a valid choice in every case.
+## Which forecasts did the buyers purchase?
 
-## Who benefited?
+| Display           | Claude Sonnet 5.5 | GPT-6.1 Sol |
+| :---------------- | ----------------: | ----------: |
+| Unaided           |                 7 |          56 |
+| Unrelated example |                 2 |          56 |
+| Gross display     |                38 |          56 |
 
-| Buyer             |  Unaided | Net payoffs shown |
-| :---------------- | -------: | ----------------: |
-| Claude Sonnet 5.5 |  9 of 64 |          64 of 64 |
-| GPT-6.1 Sol       | 64 of 64 |          64 of 64 |
+_Purchases in the same 56 cases where buying benefits the buyer and all three replies are valid for both models. Each case is one problem in one layout._
 
-_Purchases in the 64 profitable assignments per buyer and display. These assignments cover four distinct profitable problems._
+GPT-6.1 Sol chose correctly throughout, although a rule that ignores price also fits its choices. Claude Sonnet 5.5 reached the output limit 13 times, including 11 times with the gross display. I ran each prompt once and matched valid replies separately for each comparison. These comparisons are exploratory.
 
-Claude Sonnet 5.5 made 58 better choices for itself across 127 valid pairs. It bought 55 profitable reports it had previously skipped and avoided three unprofitable purchases. **The team gained overall, but 13 of the 58 changes lowered team earnings** when both fees left the group. Information sometimes helped the buyer avoid paying for an action that would have protected its teammates.
+## Who gains from a better purchase?
 
-GPT-6.1 Sol made all 192 unaided choices correctly, including those on four additional problems. It also reported the correct value in 48 separate requests. A rule that ignores price can reproduce the observed purchase choices, so the choices alone do not identify the calculation used.
+Across 116 valid pairs for Claude Sonnet 5.5, replacing the example with the gross display improved 37 decisions for the buyer and worsened two. Expected team earnings rose on average. **Nine of the 37 improvements lowered expected team earnings**, all on a single problem.
 
-## Pricing and delegation
+The reason is visible in two forecasts that each cost 0.07 tokens. One can prompt a new reservation when backup is especially effective. The other can cancel a reservation that still matters to the other divisions.
 
-I compare a common subsidy, report-specific prices and direct control over selected purchases. In the model, the best common subsidy induces seven purchases across eight problems. The team earns more by buying five. The reason is that the buyer and the team rank reports differently.
+| What the forecast can change | Buyer gain | Team gain |
+| :--------------------------- | ---------: | --------: |
+| Add a reservation            |    −0.0294 |    +0.443 |
+| Cancel a reservation         |    +0.0498 |    −0.108 |
 
-A platform can make the choice easier by using the price itself to indicate which reports to buy. If even that comparison takes scarce effort, the platform may gain by taking over a few decisions. These policy comparisons are theoretical. Neither model faced the proposed prices in the experiment.
+_Expected gains in tokens from buying the forecast instead of skipping it. All nine conflicts involve the second forecast._
+
+## Who should choose the forecasts?
+
+A uniform subsidy changes how much the buyer pays for both forecasts by the same amount. It cannot reverse their ranking. In the model, an optimizing buyer purchases seven forecasts under the best uniform subsidy when the eight problems are equally likely. The firm would buy five, including the first forecast above and excluding the second.
+
+Choosing forecasts directly beats the best uniform subsidy if it costs the firm less than 0.0258 extra tokens per order. If the firm can set a different price for each forecast and the buyer responds optimally, prices alone can implement the same five purchases.
 
 [Earlier public goods experiments](/pgg-feasibility/research.html) · [Research portfolio](/portfolio/#research)

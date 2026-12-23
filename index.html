@@ -299,14 +299,14 @@
                   </dd>
                 </div>
                 <div class="decision-row">
-                  <dt>Gross payoffs</dt>
+                  <dt>Gross display</dt>
                   <dd>
                     98 / 117
                     <div class="decision-bar" aria-hidden="true"><span style="width: 83.7607%"></span></div>
                   </dd>
                 </div>
                 <div class="decision-row">
-                  <dt>Net payoffs</dt>
+                  <dt>Net benchmark</dt>
                   <dd>
                     128 / 128
                     <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
@@ -471,14 +471,14 @@
                   </dd>
                 </div>
                 <div class="decision-row">
-                  <dt>Gross payoffs</dt>
+                  <dt>Gross display</dt>
                   <dd>
                     128 / 128
                     <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
                   </dd>
                 </div>
                 <div class="decision-row">
-                  <dt>Net payoffs</dt>
+                  <dt>Net benchmark</dt>
                   <dd>
                     128 / 128
                     <div class="decision-bar" aria-hidden="true"><span style="width: 100%"></span></div>
@@ -517,39 +517,48 @@
         <article class="project-card" aria-labelledby="paper-title">
           <div class="project-description">
             <p class="project-type">Working paper · December 2026</p>
-            <h3 id="paper-title"><a href="/projects/buying-information/">Buying Information When Its Use Is Delegated</a></h3>
-            <p>When an AI buyer makes a better decision for itself, who else gains?</p>
+            <h3 id="paper-title"><a href="/projects/buying-information/">The Private and Team Value of a Forecast</a></h3>
+            <p>When can helping an AI buyer assess the value of a forecast reduce team earnings?</p>
             <p class="project-next">
-              In a public goods experiment, Claude Sonnet 5.5 made 58 better choices when it saw net payoffs. The team earned more overall, yet
-              <strong>13 of the 58 corrections</strong> lowered team earnings when fees went outside the group.
+              One division pays for backup capacity that four divisions share. A forecast can save the buyer money by prompting a cancellation.
+              Replacing an unrelated example with the gross display improved 37 of 116 matched decisions for Claude Sonnet 5.5. Expected team earnings
+              rose on average, but <strong>nine improvements reduced them</strong>, all on one problem.
             </p>
             <a class="text-link project-link" href="/projects/buying-information/">Read the research summary</a>
             &ensp;<a class="text-link project-link" href="/assets/pdf/Duo-Wang-Buying-Information.pdf"><strong>Draft PDF</strong></a>
           </div>
           <figure class="purchase-results">
-            <figcaption>Profitable reports purchased</figcaption>
-            <table aria-label="Purchases out of 64 profitable cases in each condition">
+            <figcaption>Profitable forecasts purchased</figcaption>
+            <table aria-label="Purchases out of the same 56 profitable cases">
               <thead>
                 <tr>
-                  <th scope="col">Buyer</th>
-                  <th scope="col">Unaided</th>
-                  <th scope="col">Net payoffs shown</th>
+                  <th scope="col">Display</th>
+                  <th scope="col">Claude Sonnet 5.5</th>
+                  <th scope="col">GPT-6.1 Sol</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Claude Sonnet 5.5</th>
-                  <td>9 / 64</td>
-                  <td>64 / 64</td>
+                  <th scope="row">Unaided</th>
+                  <td>7 / 56</td>
+                  <td>56 / 56</td>
                 </tr>
                 <tr>
-                  <th scope="row">GPT-6.1 Sol</th>
-                  <td>64 / 64</td>
-                  <td>64 / 64</td>
+                  <th scope="row">Unrelated example</th>
+                  <td>2 / 56</td>
+                  <td>56 / 56</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gross display</th>
+                  <td>38 / 56</td>
+                  <td>56 / 56</td>
                 </tr>
               </tbody>
             </table>
-            <p>Four profitable cases, each presented in 16 layouts. A program used any purchased report to maximize the buyer’s expected earnings.</p>
+            <p>
+              Both models gave valid replies in all three displays for these 56 cases. The gross display leaves the forecast price for the buyer to
+              deduct.
+            </p>
           </figure>
         </article>
 
