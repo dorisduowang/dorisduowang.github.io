@@ -52,6 +52,11 @@ ninja.data = [
           description: "Testing how unequal AI capabilities change bargaining and coordination across a multi-tier economy",
           section: "Projects",handler: () => {
               window.location.href = "/projects/agentic_supply_chains/";
+            },},{id: "projects-buying-information-when-its-use-is-delegated",
+          title: 'Buying Information When Its Use Is Delegated',
+          description: "When does helping an AI buyer choose which information to buy benefit its team? An experiment in a public goods game.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/buying-information/";
             },},{id: "projects-auditing-text-based-reward-signals",
           title: 'Auditing Text-Based Reward Signals',
           description: "Testing whether text-based rewards track scientific value in AI-driven scientific discovery",
