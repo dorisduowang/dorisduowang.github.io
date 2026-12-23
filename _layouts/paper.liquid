@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include metadata.liquid %}
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" type="image/png" href="/assets/img/portfolio/doris-mark.png">
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('doris-color-mode');
+          document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night');
+        } catch {
+          document.documentElement.dataset.theme = 'night';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css?v=research-dec23">
+    <script defer src="/hero.js?v=day-effects-11"></script>
+  </head>
+  <body data-landing data-portfolio-url="/portfolio/">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header page-width">
+      <a class="identity" href="/" aria-label="Doris Wang, home">
+        <span class="identity-mark" aria-hidden="true">DW</span>
+        <span class="identity-name">
+          <strong>Doris Wang</strong>
+          <small><span lang="zh-Hans">王朵</span><span aria-hidden="true"> · </span>Wáng Duǒ</small>
+        </span>
+      </a>
+      <div class="header-controls">
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/#research">Research</a>
+
+          <a href="/portfolio/#about">About me</a>
+          <a href="/cv/">CV</a>
+          <a href="/portfolio/#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color mode">
+          <i aria-hidden="true"></i><span data-theme-label>Night</span>
+        </button>
+        <details class="mobile-menu">
+          <summary>Menu<i aria-hidden="true"></i></summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/#research">Research</a>
+
+            <a href="/portfolio/#about">About me</a>
+            <a href="/cv/">CV</a>
+            <a href="/portfolio/#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main" class="paper-summary">
+      <p class="project-type">Duo Wang · Working paper · December 2026</p>
+      <h1>{{ page.title | escape }}</h1>
+      <article>{{ content }}</article>
+    </main>
+  </body>
+</html>

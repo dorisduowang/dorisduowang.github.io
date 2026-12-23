@@ -9,11 +9,9 @@ display_categories: [research, coursework]
 horizontal: false
 ---
 
-I study strategic interaction under incomplete information. Each project holds the decision problem fixed and changes one institutional margin. The
-current public goods experiment changes what the enforcement rule can use. The matched-team study changes who deliberates over the same evidence. The
-supply chain project changes the capability of the agent representing a firm. Each design traces that change into behavior and payoffs.
+I study how information and incentives affect decisions in teams and markets. In my [working paper](/projects/buying-information/), I vary what an AI buyer sees before it pays for information. In related projects, I change who evaluates the same evidence and how firms coordinate orders in a supply chain.
 
-Start with the [research portfolio](/portfolio/#research) for the connected story and interactive evidence.
+[Research portfolio](/portfolio/#research) · [Earlier public goods experiments](/pgg-feasibility/research.html)
 
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}

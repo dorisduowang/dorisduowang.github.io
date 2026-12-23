@@ -8,8 +8,7 @@ nav_order: 2
 years: [2026, 2023]
 ---
 
-My current public goods project examines how adding a language-triggered enforcement channel changes cooperation. The
-[research record](/pgg-feasibility/research.html) contains the latest randomized comparison and its supporting data.
+My [current working paper](/projects/buying-information/) studies how the private value of information can differ from its value to a team. The [earlier monitoring study](/pgg-feasibility/research.html) documents the public goods experiments that motivated it.
 
 <div class="publications">
 {% bibliography %}

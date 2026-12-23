@@ -38,44 +38,69 @@
           <header class="section-heading">
             <div>
               <p class="eyebrow section-kicker">Research agenda</p>
-              <h1 id="research-title">How do rules shape strategic behavior?</h1>
+              <h1 id="research-title">Who gains from better information?</h1>
               <p>
-                I study strategic interaction under incomplete information. The central question is how the rules of a market or organization change
-                the way participants use private information. My current public goods experiment studies this through communication and costly
-                enforcement. The projects that follow carry the same question into group choice and supply chain bargaining.
+                I use experiments and economic models to study decisions in teams and markets. I ask who pays for information, who acts on it and how
+                those choices affect other people in the group.
               </p>
             </div>
             <nav class="research-jumps" aria-label="On this page">
-              <a href="#public-goods">1. Monitor action</a>
-              <a href="#project-twins">2. Hold information fixed</a>
-              <a href="#more-projects">3. Change capability</a>
-              <a href="#research-horizon">4. Design the institution</a>
+              <a href="#public-goods">1. Buy information</a>
+              <a href="#project-twins">2. Aggregate evidence</a>
+              <a href="#more-projects">3. Coordinate orders</a>
+              <a href="#research-horizon">4. Allocate decision rights</a>
             </nav>
           </header>
 
-          <ol class="research-program" aria-label="Research logic">
-            <li><strong>Signal</strong><span>What information enters the conversation?</span></li>
-            <li><strong>Rule</strong><span>What do actors know about monitoring and enforcement?</span></li>
-            <li><strong>Allocation</strong><span>Who can use the information, and who gains bargaining power?</span></li>
-            <li><strong>Outcome</strong><span>Does the group coordinate, choose well, or shift surplus?</span></li>
-          </ol>
-
-          <article class="feature" id="public-goods" aria-labelledby="pgg-title">
+          <article class="feature" id="public-goods" aria-labelledby="paper-title">
             <div class="feature-copy">
-              <p class="eyebrow">Monitoring and enforcement</p>
-              <h2 id="pgg-title">When words can trigger punishment</h2>
+              <p class="eyebrow">Working paper · December 2026</p>
+              <h2 id="paper-title">Buying Information When Its Use Is Delegated</h2>
               <p>
-                Across 60 randomized blocks, announcing an additional language-triggered enforcement channel reduced opening group earnings by 16.45%
-                relative to a recording-only monitor. All 3 observed rounds had punishment switched off. The remaining question is whether the loss
-                depends on linking the group's own messages to enforcement or on the additional route to punishment.
-              </p>
-              <p>
-                The interactive record below comes from an earlier Qwen3-8B game. Choose a round and a player to compare the message with the
-                contribution, separately from the latest announcement experiment.
+                An AI agent decides whether to buy a report. A program uses it to maximize the buyer’s expected earnings. Does making the price and
+                benefits easier to compare help the entire team?
               </p>
               <div class="feature-links">
-                <a class="solid-link" href="{{ '/pgg-feasibility/research.html' | relative_url }}">Read the latest result</a>
-                <a class="text-link" href="https://github.com/dorisduowang/pgg-feasibility">Code &amp; data</a>
+                <a class="solid-link" href="{{ '/projects/buying-information/' | relative_url }}">Read the research summary</a>
+              </div>
+            </div>
+            <dl class="grail-design" aria-label="Findings and model predictions">
+              <div>
+                <dt>Experimental evidence</dt>
+                <dd>
+                  With net payoffs displayed, Claude Sonnet 5.5 bought 64 of 64 profitable reports, up from 9 of 64 unaided. GPT-6.1 Sol bought all 64
+                  in both conditions.
+                </dd>
+              </div>
+              <div>
+                <dt>Private and team earnings</dt>
+                <dd>Of 58 changes that helped Claude as a buyer, 13 cost the team money when fees left the group. The team still gained overall.</dd>
+              </div>
+              <div>
+                <dt>Pricing and delegation</dt>
+                <dd>
+                  Across eight problems, the model predicts that the best common subsidy induces seven purchases. Team earnings peak at five. I derive
+                  when to let a buyer decide and when to intervene.
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="feature" id="monitoring" aria-labelledby="pgg-title">
+            <div class="feature-copy">
+              <p class="eyebrow">Earlier public goods experiments</p>
+              <h2 id="pgg-title">When words can trigger punishment</h2>
+              <p>
+                Across 60 randomized blocks, announcing that messages could trigger penalties reduced opening group earnings by 16.45% relative to a
+                monitor that only recorded warnings. No penalty was possible in the three observed rounds.
+              </p>
+              <p>
+                This interactive example comes from a separate Qwen3-8B game. Select a round and a player to compare a message with the contribution
+                that followed.
+              </p>
+              <div class="feature-links">
+                <a class="text-link" href="{{ '/pgg-feasibility/research.html' | relative_url }}">Earlier findings</a>
+                <a class="text-link" href="https://github.com/dorisduowang/pgg-feasibility">Monitoring study code and data</a>
                 <a class="text-link" href="{{ '/pgg-feasibility/' | relative_url }}">Explore recorded play</a>
               </div>
             </div>
@@ -121,8 +146,8 @@
               <p class="eyebrow">Information aggregation</p>
               <h2 id="grail-title">Does the same evidence produce a different group decision?</h2>
               <p>
-                The public goods game pairs talk with individual action. GRAIL moves the same question to a team. I designed 20 matched deliberations
-                with 5 AI agents. Each agent received a fixed private report. The group then discussed the evidence and chose a city.
+                In GRAIL, I study how a team pools the information its members receive. I designed 20 matched deliberations with 5 AI agents. Each
+                agent received a fixed private report. The group then discussed the evidence and chose a city.
               </p>
               <div class="feature-links">
                 <a class="text-link" href="{{ grail.url | escape }}">Read the public GRAIL protocol</a>
@@ -271,9 +296,8 @@
             <p class="eyebrow">Long-term direction</p>
             <h2 id="research-horizon-title">Markets and organizations where AI agents act for people and firms</h2>
             <p>
-              The next problem is not whether an agent is intelligent. It is which rules make its information useful without giving the strongest
-              agent control over the outcome. AI systems will hold private information and negotiate across a network. Some will also learn how
-              enforcement works. I want institutions that preserve coordination under those conditions.
+              When an AI agent represents a firm, a decision that cuts the firm’s costs may leave a supplier worse off. I study when changing prices
+              or sharing information can resolve these conflicts and which decisions a platform should retain.
             </p>
           </section>
 
@@ -342,10 +366,8 @@
               I received my B.Sc. in Political Economy from King’s College London.
             </p>
             <p>
-              I study strategic interaction under incomplete information. My current public goods experiment examines how announced enforcement
-              changes cooperation before any punishment occurs. The next project holds private reports fixed and changes the team. My operations work
-              holds firm roles fixed and changes agent capability. The broader agenda is institutional design for settings in which AI agents hold
-              information and act for people or firms.
+              I study information economics and experimental economics, with applications to operations. My working paper asks who gains when an AI
+              agent buys information in a team. Related work examines how groups combine evidence and how firms coordinate orders.
             </p>
             <div class="about-links">
               <a class="text-link" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>
